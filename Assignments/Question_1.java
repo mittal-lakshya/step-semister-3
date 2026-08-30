@@ -1,18 +1,71 @@
-public class Question_1 {
+pupublic class Question_1 {
 
-    public static void checkPinLength(String pin) {
+    static class Participant {
 
-        if (pin.length() != 4) {
-            System.out.println("Invalid PIN — must be exactly 4 digits.");
-        } else {
-            System.out.println("PIN length OK.");
+        String name;
+        String teamName;
+        boolean registered;
+
+        public Participant(String name, String teamName) {
+
+            this.name = name;
+            this.teamName = teamName;
+            this.registered = true;
+        }
+
+        public Participant(String name) {
+
+            this(name, "Unassigned");
+        }
+
+        public void printStatus() {
+
+            System.out.println(
+                    name
+                    + " | "
+                    + teamName
+                    + " | Registered: "
+                    + registered
+            );
         }
     }
 
+
     public static void main(String[] args) {
 
-        String pin = "4820";
+        String[] names = {
+                "Ravi",
+                "Meera",
+                "Karthik",
+                "Divya"
+        };
 
-        checkPinLength(pin);
+        String[] teamNames = {
+                "ByteBusters",
+                "",
+                "CodeCrafters",
+                ""
+        };
+
+        for (int i = 0; i < names.length; i++) {
+
+            Participant participant;
+
+            if (teamNames[i].isEmpty()) {
+
+                participant =
+                        new Participant(names[i]);
+
+            } else {
+
+                participant =
+                        new Participant(
+                                names[i],
+                                teamNames[i]
+                        );
+            }
+
+            participant.printStatus();
+        }
     }
 }

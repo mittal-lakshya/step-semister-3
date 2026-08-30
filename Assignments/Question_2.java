@@ -1,34 +1,42 @@
 public class Question_2 {
 
-    public static String reverseEachWord(String sentence) {
+    static class Item {
 
-        String[] words = sentence.split(" ");
+        String itemName;
+        int stock;
 
-        StringBuilder result = new StringBuilder();
+        public Item(String itemName, int stock) {
 
-        for (int i = 0; i < words.length; i++) {
-
-            StringBuilder reversedWord =
-                    new StringBuilder(words[i]);
-
-            reversedWord.reverse();
-
-            result.append(reversedWord);
-
-            if (i < words.length - 1) {
-                result.append(" ");
-            }
+            this.itemName = itemName;
+            this.stock = stock;
         }
 
-        return result.toString();
+        public void restock(int stock) {
+
+            this.stock = this.stock + stock;
+        }
     }
+
 
     public static void main(String[] args) {
 
-        String sentence = "hello club";
+        Item[] items = {
 
-        System.out.println(
-                reverseEachWord(sentence)
-        );
+                new Item("Samosa", 15),
+                new Item("Tea Powder", 40),
+                new Item("Bread", 8),
+                new Item("Biscuit Packs", 25)
+        };
+
+        for (int i = 0; i < items.length; i++) {
+
+            items[i].restock(20);
+
+            System.out.println(
+                    items[i].itemName
+                    + " | Final Stock: "
+                    + items[i].stock
+            );
+        }
     }
 }

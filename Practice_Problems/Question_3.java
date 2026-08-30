@@ -1,32 +1,80 @@
 public class Question_3 {
 
-    public static String validateFileExtension(String filename) {
+    static class FeeAccount {
 
-        int dotPosition = filename.lastIndexOf('.');
+        String regNo;
+        double totalFee;
 
-        if (dotPosition == -1 || dotPosition == filename.length() - 1) {
-            return "Rejected — invalid file type";
+        public FeeAccount(
+                String regNo,
+                double totalFee) {
+
+            this.regNo = regNo;
+            this.totalFee = totalFee;
         }
 
-        String extension =
-                filename.substring(dotPosition + 1);
+        public final double calculateLateFee(int daysLate) {
 
-        if (extension.equalsIgnoreCase("pdf")
-                || extension.equalsIgnoreCase("docx")
-                || extension.equalsIgnoreCase("zip")) {
-
-            return "Accepted";
+            return totalFee * 0.01 * daysLate;
         }
 
-        return "Rejected — invalid file type";
+        public final void printSummary(int daysLate) {
+
+            if (daysLate <= 0) {
+
+                System.out.println(
+                        regNo
+                        + " - On time, no late fee"
+                );
+
+            } else {
+
+                double lateFee =
+                        calculateLateFee(daysLate);
+
+                System.out.println(
+                        regNo
+                        + " | Total Fee: Rs "
+                        + totalFee
+                        + " | Late Fee: Rs "
+                        + lateFee
+                );
+            }
+        }
     }
 
     public static void main(String[] args) {
 
-        String filename = "Assignment1.PDF";
+        String[] regNos = {
+                "RA001",
+                "RA002",
+                "RA003",
+                "RA004"
+        };
 
-        System.out.println(
-                validateFileExtension(filename)
-        );
+        double[] totalFees = {
+                200000,
+                150000,
+                180000,
+                220000
+        };
+
+        int[] daysLate = {
+                10,
+                0,
+                -2,
+                5
+        };
+
+        for (int i = 0; i < regNos.length; i++) {
+
+            FeeAccount account =
+                    new FeeAccount(
+                            regNos[i],
+                            totalFees[i]
+                    );
+
+            account.printSummary(daysLate[i]);
+        }
     }
 }

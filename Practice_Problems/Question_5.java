@@ -1,93 +1,79 @@
 public class Question_5 {
 
-    public static String normalizeReference(String raw) {
+    static class FeeAccount {
 
-        String reference = raw.trim();
+        public void pay(double amount) {
 
-        if (reference.length() < 3) {
-            return reference;
+            System.out.println(
+                    "Paid in one go (day-scholar account)"
+            );
         }
-
-        String bankCode =
-                reference.substring(0, 3).toUpperCase();
-
-        String remaining =
-                reference.substring(3);
-
-        return bankCode + remaining;
     }
 
 
-    public static String validateAndFormat(String reference) {
+    static class HostelFeeAccount extends FeeAccount {
 
-        if (reference.length() != 14) {
+        @Override
+        public void pay(double amount) {
 
-            return "Invalid: wrong length";
+            System.out.println(
+                    "Paid in two installments (hostel account)"
+            );
         }
+    }
 
 
-        // Check first 3 characters are letters
-        for (int i = 0; i < 3; i++) {
+    public static void processPayment(
+            FeeAccount account,
+            double amount) {
 
-            if (!Character.isLetter(reference.charAt(i))) {
+        if (account instanceof HostelFeeAccount) {
 
-                return "Invalid: bank code must be 3 letters";
-            }
+            account.pay(amount);
+
+        } else {
+
+            account.pay(amount);
         }
-
-
-        // Check remaining 11 characters are digits
-        for (int i = 3; i < reference.length(); i++) {
-
-            if (!Character.isDigit(reference.charAt(i))) {
-
-                return "Invalid: body must contain only digits";
-            }
-        }
-
-
-        String bankCode =
-                reference.substring(0, 3);
-
-        String date =
-                reference.substring(3, 9);
-
-        String sequence =
-                reference.substring(9, 14);
-
-
-        String formattedDate =
-                date.substring(0, 2)
-                + "/"
-                + date.substring(2, 4)
-                + "/"
-                + date.substring(4, 6);
-
-
-        StringBuilder result = new StringBuilder();
-
-        result.append("[");
-        result.append(bankCode);
-        result.append("] DATE: ");
-        result.append(formattedDate);
-        result.append(" | SEQ: ");
-        result.append(sequence);
-
-        return result.toString();
     }
 
 
     public static void main(String[] args) {
 
-        String rawReference =
-                " hdf03022600042 ";
+        FeeAccount[] accounts = {
 
-        String normalizedReference =
-                normalizeReference(rawReference);
+                new HostelFeeAccount(),
+                new HostelFeeAccount(),
+                new FeeAccount(),
+                new FeeAccount()
+        };
 
-        String result =
-                validateAndFormat(normalizedReference);
+        double amount = 60000;
 
-        System.out.println(result);
+        int hostelAccounts = 0;
+        int dayScholarAccounts = 0;
+
+
+        for (int i = 0; i < accounts.length; i++) {
+
+            processPayment(accounts[i], amount);
+
+            if (accounts[i] instanceof HostelFeeAccount) {
+
+                hostelAccounts++;
+
+            } else {
+
+                dayScholarAccounts++;
+            }
+        }
+
+
+        System.out.println(
+                "Hostel accounts processed: "
+                + hostelAccounts
+                + " | Day-scholar accounts processed: "
+                + dayScholarAccounts
+        );
     }
 }

@@ -1,35 +1,59 @@
 public class Question_1 {
 
-    public static void countVowelsAndConsonants(String text) {
+    static class LibraryBook {
 
-        int vowels = 0;
-        int consonants = 0;
+        String title;
+        String isbn;
 
-        for (int i = 0; i < text.length(); i++) {
+        public LibraryBook(String title, String isbn) {
 
-            char ch = Character.toLowerCase(text.charAt(i));
-
-            if (ch == 'a' || ch == 'e' || ch == 'i'
-                    || ch == 'o' || ch == 'u') {
-
-                vowels++;
-
-            } else if (ch >= 'a' && ch <= 'z') {
-
-                consonants++;
-            }
+            this.title = title;
+            this.isbn = isbn;
         }
 
-        System.out.println(
-                "Vowels: " + vowels
-                + " | Consonants: " + consonants
-        );
+        public LibraryBook(String title) {
+
+            this(title, "PENDING");
+        }
+
+        public void printStatus() {
+
+            System.out.println(
+                    title
+                    + " | "
+                    + isbn
+                    + " | Catalogued: true"
+            );
+        }
     }
 
     public static void main(String[] args) {
 
-        String text = "Java Programming";
+        String[] titles = {
+                "Clean Code",
+                "Untitled Draft",
+                "1984",
+                "Notes"
+        };
 
-        countVowelsAndConsonants(text);
+        String[] isbns = {
+                "978-0132350884",
+                "",
+                "9780451524935",
+                ""
+        };
+
+        for (int i = 0; i < titles.length; i++) {
+
+            LibraryBook book;
+
+            if (isbns[i].isEmpty()) {
+                book = new LibraryBook(titles[i]);
+            } else {
+                book = new LibraryBook(titles[i], isbns[i]);
+            }
+
+            book.printStatus();
+        }
     }
 }

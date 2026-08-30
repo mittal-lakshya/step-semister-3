@@ -1,107 +1,91 @@
-import java.util.HashMap;
-import java.util.Map;
-
 public class Question_5 {
 
-    public static void printFilteredWordFrequency(String feedback) {
+    static class Payment {
 
-        String[] stopWords = {
-                "the", "was", "and", "a", "is", "of", "in"
-        };
-
-        String cleanedText =
-                feedback.toLowerCase()
-                        .replace(".", "")
-                        .replace(",", "");
-
-        String[] words =
-                cleanedText.split("\\s+");
-
-        HashMap<String, Integer> frequency =
-                new HashMap<>();
-
-
-        
-        for (int i = 0; i < words.length; i++) {
-
-            String word = words[i];
-
-            boolean isStopWord = false;
-
-            for (int j = 0; j < stopWords.length; j++) {
-
-                if (word.equals(stopWords[j])) {
-                    isStopWord = true;
-                    break;
-                }
-            }
-
-            if (!isStopWord && !word.isEmpty()) {
-
-                if (frequency.containsKey(word)) {
-
-                    frequency.put(
-                            word,
-                            frequency.get(word) + 1
-                    );
-
-                } else {
-
-                    frequency.put(word, 1);
-                }
-            }
-        }
-
-
-        
-        Map.Entry<String, Integer>[] entries =
-                new Map.Entry[frequency.size()];
-
-        int index = 0;
-
-        for (Map.Entry<String, Integer> entry
-                : frequency.entrySet()) {
-
-            entries[index] = entry;
-            index++;
-        }
-
-
-        
-        for (int i = 0; i < entries.length - 1; i++) {
-
-            for (int j = i + 1; j < entries.length; j++) {
-
-                if (entries[j].getValue()
-                        > entries[i].getValue()) {
-
-                    Map.Entry<String, Integer> temp =
-                            entries[i];
-
-                    entries[i] = entries[j];
-                    entries[j] = temp;
-                }
-            }
-        }
-
-
-        
-        for (int i = 0; i < entries.length; i++) {
+        public double pay(double amount) {
 
             System.out.println(
-                    entries[i].getKey()
-                    + ": "
-                    + entries[i].getValue()
+                    "Paid (cash): Rs " + amount
             );
+
+            return amount;
+        }
+    }
+
+
+    static class CardPayment extends Payment {
+
+        public double payWithProcessingFee(double amount) {
+
+            double total =
+                    amount + (amount * 0.02);
+
+            System.out.println(
+                    "Charged (card, incl. fee): Rs "
+                    + total
+            );
+
+            return total;
+        }
+    }
+
+
+    public static double processTransaction(
+            Payment payment,
+            double amount) {
+
+        if (payment instanceof CardPayment) {
+
+            CardPayment cardPayment =
+                    (CardPayment) payment;
+
+            return cardPayment
+                    .payWithProcessingFee(amount);
+
+        } else {
+
+            return payment.pay(amount);
         }
     }
 
 
     public static void main(String[] args) {
 
-        String feedback =
-                "The mentor was great, the session was great and clear.";
+        Payment[] payments = {
 
-        printFilteredWordFrequency(feedback);
+                new CardPayment(),
+                new Payment(),
+                new CardPayment(),
+                new Payment(),
+                new CardPayment()
+        };
+
+
+        double[] amounts = {
+                100,
+                50,
+                200,
+                75,
+                120
+        };
+
+
+        double totalCollected = 0;
+
+
+        for (int i = 0; i < payments.length; i++) {
+
+            totalCollected +=
+                    processTransaction(
+                            payments[i],
+                            amounts[i]
+                    );
+        }
+
+
+        System.out.println(
+                "Total Collected: Rs "
+                + totalCollected
+        );
     }
 }

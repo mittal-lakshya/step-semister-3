@@ -1,27 +1,82 @@
 public class Question_3 {
 
-    public static void parseInventoryRecord(String csvLine) {
+    static class ParkingTicket {
 
-        String[] fields = csvLine.split(",");
+        String vehicleNo;
+        double ratePerMinute;
 
-        if (fields.length != 3) {
+        public ParkingTicket(
+                String vehicleNo,
+                double ratePerMinute) {
 
-            System.out.println("Invalid Record");
-            return;
+            this.vehicleNo = vehicleNo;
+            this.ratePerMinute = ratePerMinute;
         }
 
-        System.out.println(
-                "Product: " + fields[0]
-                + " | SKU: " + fields[1]
-                + " | Qty: " + fields[2]
-        );
+        public final double calculateFine(int overstayMinutes) {
+
+            return overstayMinutes * ratePerMinute;
+        }
+
+        public final void printReceipt(int overstayMinutes) {
+
+            double fine =
+                    calculateFine(overstayMinutes);
+
+            System.out.println(
+                    vehicleNo
+                    + " - Fine: Rs "
+                    + fine
+            );
+        }
     }
+
 
     public static void main(String[] args) {
 
-        String csvLine =
-                "Wireless Mouse,WM-2201,150";
+        String[] vehicleNos = {
+                "TN09AB1234",
+                "TN22CD5678",
+                "TN09EF9012",
+                "TN10GH3456"
+        };
 
-        parseInventoryRecord(csvLine);
+        double[] ratePerMinute = {
+                2,
+                2,
+                3,
+                2
+        };
+
+        int[] overstayMinutes = {
+                15,
+                0,
+                -5,
+                8
+        };
+
+
+        for (int i = 0; i < vehicleNos.length; i++) {
+
+            ParkingTicket ticket =
+                    new ParkingTicket(
+                            vehicleNos[i],
+                            ratePerMinute[i]
+                    );
+
+            if (overstayMinutes[i] > 0) {
+
+                ticket.printReceipt(
+                        overstayMinutes[i]
+                );
+
+            } else {
+
+                System.out.println(
+                        vehicleNos[i]
+                        + " - No fine, within allotted time"
+                );
+            }
+        }
     }
 }

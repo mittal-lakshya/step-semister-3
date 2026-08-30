@@ -1,36 +1,51 @@
 public class Question_4 {
 
-    public static String maskPhoneNumber(String phone) {
+    static class SrmStudent {
 
-        if (phone.length() != 10) {
-            return "Invalid phone number";
+        static String collegeName;
+        static String academicYear;
+
+        String name;
+
+
+        static {
+
+            collegeName =
+                    "SRM Institute of Science and Technology";
+
+            academicYear =
+                    "2026-27";
+
+            System.out.println("College info loaded");
         }
 
-        for (int i = 0; i < phone.length(); i++) {
 
-            if (!Character.isDigit(phone.charAt(i))) {
-                return "Invalid phone number";
-            }
+        public SrmStudent(String name) {
+
+            this.name = name;
+
+            System.out.println(
+                    "Student record created: "
+                    + this.name
+            );
         }
-
-        String lastFourDigits =
-                phone.substring(phone.length() - 4);
-
-        StringBuilder maskedNumber =
-                new StringBuilder("XXXXXX");
-
-        maskedNumber.insert(6, "-");
-        maskedNumber.append(lastFourDigits);
-
-        return maskedNumber.toString();
     }
+
 
     public static void main(String[] args) {
 
-        String phone = "9876543210";
+        String[] names = {
+                "Ravi",
+                "Meera",
+                "Karthik",
+                "Divya",
+                "Anitha"
+        };
 
-        System.out.println(
-                maskPhoneNumber(phone)
-        );
+        for (int i = 0; i < names.length; i++) {
+
+            SrmStudent student =
+                    new SrmStudent(names[i]);
+        }
     }
 }

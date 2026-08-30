@@ -1,86 +1,49 @@
 public class Question_4 {
 
-    public static String normalizeCode(String raw) {
+    static class MembershipCard {
 
-        String code = raw.trim();
+        static String libraryName;
+        static String validUntil;
 
-        if (code.length() < 3) {
-            return code;
-        }
-
-        String publisherCode =
-                code.substring(0, 3).toUpperCase();
-
-        String remaining =
-                code.substring(3);
-
-        return publisherCode + remaining;
-    }
+        String studentName;
 
 
-    public static String validateAndFormat(String code) {
+        static {
 
-        
-        if (code.length() != 13) {
-            return "Invalid: wrong length";
+            libraryName = "SRM Central Library";
+            validUntil = "May 2027";
+
+            System.out.println("Library info loaded");
         }
 
 
-        
-        for (int i = 0; i < 3; i++) {
+        public MembershipCard(String studentName) {
 
-            if (!Character.isLetter(code.charAt(i))) {
-
-                return "Invalid: publisher code must be 3 letters";
-            }
+            this.studentName = studentName;
         }
-
-
-        
-        for (int i = 3; i < code.length(); i++) {
-
-            if (!Character.isDigit(code.charAt(i))) {
-
-                return "Invalid: body must contain only digits";
-            }
-        }
-
-
-        String publisherCode =
-                code.substring(0, 3);
-
-        String year =
-                code.substring(3, 7);
-
-        String catalog =
-                code.substring(7, 13);
-
-
-        
-        System.out.printf(
-                "[%s] YEAR: %s | CATALOG: %s%n",
-                publisherCode,
-                year,
-                catalog
-        );
-
-        return "Valid";
     }
 
 
     public static void main(String[] args) {
 
-        String rawCode =
-                " pen2026004251 ";
+        String[] names = {
+                "Ananya",
+                "Rohan",
+                "Priya",
+                "Arjun",
+                "Sneha"
+        };
 
-        String normalizedCode =
-                normalizeCode(rawCode);
 
-        String result =
-                validateAndFormat(normalizedCode);
+        for (int i = 0; i < names.length; i++) {
 
-        if (!result.equals("Valid")) {
-            System.out.println(result);
+            MembershipCard card =
+                    new MembershipCard(names[i]);
+
+            System.out.println(
+                    "Membership card issued: "
+                    + card.studentName
+            );
         }
     }
 }

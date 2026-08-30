@@ -1,27 +1,47 @@
 public class Question_2 {
 
-    public static void parseStudentRecord(String csvLine) {
+    static class Employee {
 
-        String[] fields = csvLine.split(",");
+        String empId;
+        double salary;
 
-        if (fields.length != 3) {
+        public Employee(String empId, double salary) {
 
-            System.out.println("Invalid Record");
-            return;
+            this.empId = empId;
+            this.salary = salary;
         }
 
-        System.out.println(
-                "Name: " + fields[0]
-                + " | Roll No: " + fields[1]
-                + " | Dept: " + fields[2]
-        );
+        public void raiseSalary(double salary) {
+
+            this.salary = this.salary + salary;
+        }
+
+        public void printSalary() {
+
+            System.out.println(
+                    empId
+                    + " | Final Salary: Rs "
+                    + this.salary
+            );
+        }
     }
 
     public static void main(String[] args) {
 
-        String csvLine =
-                "Ananya Verma,RA2211003010123,CSE";
+        Employee[] employees = {
 
-        parseStudentRecord(csvLine);
+                new Employee("E-101", 40000),
+                new Employee("E-102", 55000),
+                new Employee("E-103", 62000),
+                new Employee("E-104", 48000)
+        };
+
+        double bonus = 5000;
+
+        for (int i = 0; i < employees.length; i++) {
+
+            employees[i].raiseSalary(bonus);
+            employees[i].printSalary();
+        }
     }
 }
