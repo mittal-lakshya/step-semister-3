@@ -1,91 +1,27 @@
 public class Question_2 {
 
-    // Iterative approach
-    public static boolean isPalindromeIterative(String text) {
+    public static void parseStudentRecord(String csvLine) {
 
-        int left = 0;
-        int right = text.length() - 1;
+        String[] fields = csvLine.split(",");
 
-        while (left < right) {
+        if (fields.length != 3) {
 
-            if (text.charAt(left) != text.charAt(right)) {
-                return false;
-            }
-
-            left++;
-            right--;
+            System.out.println("Invalid Record");
+            return;
         }
 
-        return true;
+        System.out.println(
+                "Name: " + fields[0]
+                + " | Roll No: " + fields[1]
+                + " | Dept: " + fields[2]
+        );
     }
-
-
-    // Recursive approach
-    public static boolean isPalindromeRecursive(String text) {
-
-        return checkRecursive(text, 0, text.length() - 1);
-    }
-
-    public static boolean checkRecursive(
-            String text,
-            int left,
-            int right) {
-
-        if (left >= right) {
-            return true;
-        }
-
-        if (text.charAt(left) != text.charAt(right)) {
-            return false;
-        }
-
-        return checkRecursive(text, left + 1, right - 1);
-    }
-
-
-    // Array reversal approach
-    public static boolean isPalindromeArrayReversal(String text) {
-
-        char[] characters = text.toCharArray();
-
-        char[] reversed = new char[characters.length];
-
-        for (int i = 0; i < characters.length; i++) {
-            reversed[i] = characters[characters.length - 1 - i];
-        }
-
-        for (int i = 0; i < characters.length; i++) {
-
-            if (characters[i] != reversed[i]) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
 
     public static void main(String[] args) {
 
-        String text = "madam";
+        String csvLine =
+                "Ananya Verma,RA2211003010123,CSE";
 
-        boolean iterative = isPalindromeIterative(text);
-        boolean recursive = isPalindromeRecursive(text);
-        boolean arrayReversal = isPalindromeArrayReversal(text);
-
-        System.out.println(
-                "Iterative: "
-                + (iterative ? "Palindrome" : "Not Palindrome")
-        );
-
-        System.out.println(
-                "Recursive: "
-                + (recursive ? "Palindrome" : "Not Palindrome")
-        );
-
-        System.out.println(
-                "Array Reversal: "
-                + (arrayReversal ? "Palindrome" : "Not Palindrome")
-        );
+        parseStudentRecord(csvLine);
     }
 }

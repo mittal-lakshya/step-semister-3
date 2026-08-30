@@ -1,43 +1,107 @@
+import java.util.HashMap;
+import java.util.Map;
+
 public class Question_5 {
 
-    public static void classifyWordLengths(String review) {
+    public static void printFilteredWordFrequency(String feedback) {
 
-        String[] words = review.split("\\s+");
+        String[] stopWords = {
+                "the", "was", "and", "a", "is", "of", "in"
+        };
 
-        int shortWords = 0;
-        int mediumWords = 0;
-        int longWords = 0;
+        String cleanedText =
+                feedback.toLowerCase()
+                        .replace(".", "")
+                        .replace(",", "");
 
+        String[] words =
+                cleanedText.split("\\s+");
+
+        HashMap<String, Integer> frequency =
+                new HashMap<>();
+
+
+        
         for (int i = 0; i < words.length; i++) {
 
-            int wordLength = words[i].length();
+            String word = words[i];
 
-            if (wordLength >= 1 && wordLength <= 4) {
+            boolean isStopWord = false;
 
-                shortWords++;
+            for (int j = 0; j < stopWords.length; j++) {
 
-            } else if (wordLength >= 5 && wordLength <= 8) {
+                if (word.equals(stopWords[j])) {
+                    isStopWord = true;
+                    break;
+                }
+            }
 
-                mediumWords++;
+            if (!isStopWord && !word.isEmpty()) {
 
-            } else if (wordLength >= 9) {
+                if (frequency.containsKey(word)) {
 
-                longWords++;
+                    frequency.put(
+                            word,
+                            frequency.get(word) + 1
+                    );
+
+                } else {
+
+                    frequency.put(word, 1);
+                }
             }
         }
 
-        System.out.println(
-                "Short: " + shortWords
-                + " | Medium: " + mediumWords
-                + " | Long: " + longWords
-        );
+
+        
+        Map.Entry<String, Integer>[] entries =
+                new Map.Entry[frequency.size()];
+
+        int index = 0;
+
+        for (Map.Entry<String, Integer> entry
+                : frequency.entrySet()) {
+
+            entries[index] = entry;
+            index++;
+        }
+
+
+        
+        for (int i = 0; i < entries.length - 1; i++) {
+
+            for (int j = i + 1; j < entries.length; j++) {
+
+                if (entries[j].getValue()
+                        > entries[i].getValue()) {
+
+                    Map.Entry<String, Integer> temp =
+                            entries[i];
+
+                    entries[i] = entries[j];
+                    entries[j] = temp;
+                }
+            }
+        }
+
+
+        
+        for (int i = 0; i < entries.length; i++) {
+
+            System.out.println(
+                    entries[i].getKey()
+                    + ": "
+                    + entries[i].getValue()
+            );
+        }
     }
+
 
     public static void main(String[] args) {
 
-        String review =
-                "This movie was absolutely fantastic and thrilling";
+        String feedback =
+                "The mentor was great, the session was great and clear.";
 
-        classifyWordLengths(review);
+        printFilteredWordFrequency(feedback);
     }
 }

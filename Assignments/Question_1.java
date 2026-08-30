@@ -1,47 +1,18 @@
 public class Question_1 {
 
-    public static void main(String[] args) {
+    public static void checkPinLength(String pin) {
 
-        int[] seatNumbers = {101, 102, 103, 102, 105};
-
-        checkDuplicateSeats(seatNumbers);
+        if (pin.length() != 4) {
+            System.out.println("Invalid PIN — must be exactly 4 digits.");
+        } else {
+            System.out.println("PIN length OK.");
+        }
     }
 
-    public static void checkDuplicateSeats(int[] seatNumbers) {
+    public static void main(String[] args) {
 
-        boolean duplicateFound = false;
+        String pin = "4820";
 
-        for (int i = 0; i < seatNumbers.length; i++) {
-
-            for (int j = i + 1; j < seatNumbers.length; j++) {
-
-                if (seatNumbers[i] == seatNumbers[j]) {
-
-                    
-                    boolean alreadyPrinted = false;
-
-                    for (int k = 0; k < i; k++) {
-
-                        if (seatNumbers[k] == seatNumbers[i]) {
-                            alreadyPrinted = true;
-                            break;
-                        }
-                    }
-
-                    if (!alreadyPrinted) {
-                        System.out.println(
-                            "Duplicate Seat Number Found: "
-                            + seatNumbers[i]
-                        );
-
-                        duplicateFound = true;
-                    }
-                }
-            }
-        }
-
-        if (!duplicateFound) {
-            System.out.println("No Duplicate Seats Found");
-        }
+        checkPinLength(pin);
     }
 }

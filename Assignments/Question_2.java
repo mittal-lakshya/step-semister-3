@@ -1,57 +1,34 @@
 public class Question_2 {
 
-    public static void checkTypingAccuracy(String original, String typed) {
+    public static String reverseEachWord(String sentence) {
 
-        if (original.length() != typed.length()) {
-            System.out.println("Error: Strings must be of equal length.");
-            return;
-        }
+        String[] words = sentence.split(" ");
 
-        int matchedCharacters = 0;
-        int firstMismatchPosition = -1;
+        StringBuilder result = new StringBuilder();
 
-        for (int i = 0; i < original.length(); i++) {
+        for (int i = 0; i < words.length; i++) {
 
-            if (original.charAt(i) == typed.charAt(i)) {
-                matchedCharacters++;
-            } else if (firstMismatchPosition == -1) {
-                firstMismatchPosition = i;
+            StringBuilder reversedWord =
+                    new StringBuilder(words[i]);
+
+            reversedWord.reverse();
+
+            result.append(reversedWord);
+
+            if (i < words.length - 1) {
+                result.append(" ");
             }
         }
 
-        double accuracy =
-                ((double) matchedCharacters / original.length()) * 100;
-
-        System.out.printf(
-                "Matched: %d/%d | Accuracy: %.2f%%",
-                matchedCharacters,
-                original.length(),
-                accuracy
-        );
-
-        if (firstMismatchPosition == -1) {
-
-            System.out.println(" | No Mismatches");
-
-        } else {
-
-            System.out.println(
-                    " | First Mismatch at position "
-                    + (firstMismatchPosition + 1)
-                    + " ('"
-                    + original.charAt(firstMismatchPosition)
-                    + "' vs '"
-                    + typed.charAt(firstMismatchPosition)
-                    + "')"
-            );
-        }
+        return result.toString();
     }
 
     public static void main(String[] args) {
 
-        String original = "hello world";
-        String typed = "hello worlt";
+        String sentence = "hello club";
 
-        checkTypingAccuracy(original, typed);
+        System.out.println(
+                reverseEachWord(sentence)
+        );
     }
 }

@@ -1,79 +1,86 @@
 public class Question_4 {
 
-    public static void analyzeInventory(
-            int[] sectionA,
-            int[] sectionB) {
+    public static String normalizeCode(String raw) {
 
-        int totalA = 0;
-        int totalB = 0;
+        String code = raw.trim();
 
-        // Calculate total quantity of Section A
-        for (int i = 0; i < sectionA.length; i++) {
-            totalA += sectionA[i];
+        if (code.length() < 3) {
+            return code;
         }
 
-        // Calculate total quantity of Section B
-        for (int i = 0; i < sectionB.length; i++) {
-            totalB += sectionB[i];
-        }
+        String publisherCode =
+                code.substring(0, 3).toUpperCase();
 
-        String status;
+        String remaining =
+                code.substring(3);
 
-        if (totalA == totalB) {
-            status = "Balanced";
-        } else {
-            status = "Not Balanced";
-        }
-
-        // Find highest quantity
-        int highestQuantity = sectionA[0];
-        String highestSection = "Section A";
-        int highestIndex = 0;
-
-        // Check Section A
-        for (int i = 0; i < sectionA.length; i++) {
-
-            if (sectionA[i] > highestQuantity) {
-
-                highestQuantity = sectionA[i];
-                highestSection = "Section A";
-                highestIndex = i;
-            }
-        }
-
-        // Check Section B
-        for (int i = 0; i < sectionB.length; i++) {
-
-            if (sectionB[i] > highestQuantity) {
-
-                highestQuantity = sectionB[i];
-                highestSection = "Section B";
-                highestIndex = i;
-            }
-        }
-
-        System.out.println(
-                "Section A Total: " + totalA
-                + " | Section B Total: " + totalB
-                + " | Status: " + status
-        );
-
-        System.out.println(
-                "Highest Quantity: "
-                + highestQuantity
-                + " ("
-                + highestSection
-                + ", Item "
-                + (highestIndex + 1)
-                + ")"
-        );
+        return publisherCode + remaining;
     }
+
+
+    public static String validateAndFormat(String code) {
+
+        
+        if (code.length() != 13) {
+            return "Invalid: wrong length";
+        }
+
+
+        
+        for (int i = 0; i < 3; i++) {
+
+            if (!Character.isLetter(code.charAt(i))) {
+
+                return "Invalid: publisher code must be 3 letters";
+            }
+        }
+
+
+        
+        for (int i = 3; i < code.length(); i++) {
+
+            if (!Character.isDigit(code.charAt(i))) {
+
+                return "Invalid: body must contain only digits";
+            }
+        }
+
+
+        String publisherCode =
+                code.substring(0, 3);
+
+        String year =
+                code.substring(3, 7);
+
+        String catalog =
+                code.substring(7, 13);
+
+
+        
+        System.out.printf(
+                "[%s] YEAR: %s | CATALOG: %s%n",
+                publisherCode,
+                year,
+                catalog
+        );
+
+        return "Valid";
+    }
+
 
     public static void main(String[] args) {
 
-        int[] sectionA = {20, 15, 30};
-        int[] sectionB = {25, 10, 30};
+        String rawCode =
+                " pen2026004251 ";
 
-        analyzeInventory(sectionA, sectionB);
+        String normalizedCode =
+                normalizeCode(rawCode);
+
+        String result =
+                validateAndFormat(normalizedCode);
+
+        if (!result.equals("Valid")) {
+            System.out.println(result);
+        }
     }
 }

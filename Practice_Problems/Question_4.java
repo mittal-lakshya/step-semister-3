@@ -1,50 +1,36 @@
 public class Question_4 {
 
-    public static char findFirstNonRepeatingChar(String text) {
+    public static String maskPhoneNumber(String phone) {
 
-        int[] frequency = new int[256];
-
-        // Count frequency of every character
-        for (int i = 0; i < text.length(); i++) {
-
-            char character = text.charAt(i);
-
-            frequency[character]++;
+        if (phone.length() != 10) {
+            return "Invalid phone number";
         }
 
-        // Find first character with frequency 1
-        for (int i = 0; i < text.length(); i++) {
+        for (int i = 0; i < phone.length(); i++) {
 
-            char character = text.charAt(i);
-
-            if (frequency[character] == 1) {
-                return character;
+            if (!Character.isDigit(phone.charAt(i))) {
+                return "Invalid phone number";
             }
         }
 
-        return '\0';
-    }
+        String lastFourDigits =
+                phone.substring(phone.length() - 4);
 
+        StringBuilder maskedNumber =
+                new StringBuilder("XXXXXX");
+
+        maskedNumber.insert(6, "-");
+        maskedNumber.append(lastFourDigits);
+
+        return maskedNumber.toString();
+    }
 
     public static void main(String[] args) {
 
-        String text = "swiss";
+        String phone = "9876543210";
 
-        char result = findFirstNonRepeatingChar(text);
-
-        if (result == '\0') {
-
-            System.out.println(
-                    "No Non-Repeating Character Found"
-            );
-
-        } else {
-
-            System.out.println(
-                    "First Non-Repeating Character: '"
-                    + result
-                    + "'"
-            );
-        }
+        System.out.println(
+                maskPhoneNumber(phone)
+        );
     }
 }
