@@ -1,27 +1,88 @@
 public class Question_2 {
 
-    public static void parseStudentRecord(String csvLine) {
+    static class MessWallet {
 
-        String[] fields = csvLine.split(",");
+        private double balance;
 
-        if (fields.length != 3) {
+        public MessWallet(double openingBalance) {
 
-            System.out.println("Invalid Record");
-            return;
+            if (openingBalance < 0) {
+
+                System.out.println(
+                        "Warning: Negative opening balance. "
+                        + "Balance set to 0."
+                );
+
+                balance = 0;
+
+            } else {
+
+                balance = openingBalance;
+            }
         }
 
-        System.out.println(
-                "Name: " + fields[0]
-                + " | Roll No: " + fields[1]
-                + " | Dept: " + fields[2]
-        );
+
+        public void topUp(double amount) {
+
+            if (amount <= 0) {
+
+                System.out.println(
+                        "Top-up rejected: amount must be positive."
+                );
+
+            } else {
+
+                balance += amount;
+
+                System.out.println(
+                        "Balance after top-up: " + balance
+                );
+            }
+        }
+
+
+        public void deduct(double amount) {
+
+            if (amount <= 0) {
+
+                System.out.println(
+                        "Deduct rejected: amount must be positive."
+                );
+
+            } else if (amount > balance) {
+
+                System.out.println(
+                        "Deduct rejected: insufficient balance"
+                );
+
+            } else {
+
+                balance -= amount;
+
+                System.out.println(
+                        "Balance after deduction: " + balance
+                );
+            }
+        }
+
+
+        public double getBalance() {
+
+            return balance;
+        }
     }
+
 
     public static void main(String[] args) {
 
-        String csvLine =
-                "Ananya Verma,RA2211003010123,CSE";
+        MessWallet wallet = new MessWallet(500);
 
-        parseStudentRecord(csvLine);
+        wallet.topUp(200);
+
+        wallet.deduct(1000);
+
+        System.out.println(
+                "Final balance: " + wallet.getBalance()
+        );
     }
 }

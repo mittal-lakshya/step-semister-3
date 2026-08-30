@@ -1,36 +1,44 @@
 public class Question_4 {
 
-    public static String maskPhoneNumber(String phone) {
+    static class IdCard {
 
-        if (phone.length() != 10) {
-            return "Invalid phone number";
+        String name;
+        int booksIssued;
+
+
+        IdCard(String name, int booksIssued) {
+
+            this.name = name;
+            this.booksIssued = booksIssued;
         }
-
-        for (int i = 0; i < phone.length(); i++) {
-
-            if (!Character.isDigit(phone.charAt(i))) {
-                return "Invalid phone number";
-            }
-        }
-
-        String lastFourDigits =
-                phone.substring(phone.length() - 4);
-
-        StringBuilder maskedNumber =
-                new StringBuilder("XXXXXX");
-
-        maskedNumber.insert(6, "-");
-        maskedNumber.append(lastFourDigits);
-
-        return maskedNumber.toString();
     }
+
 
     public static void main(String[] args) {
 
-        String phone = "9876543210";
+        IdCard ravi = new IdCard("Ravi", 0);
+
+        IdCard duplicate = ravi;
+
+        duplicate.booksIssued = 3;
+
+        IdCard separate =
+                new IdCard("Ravi", 3);
+
 
         System.out.println(
-                maskPhoneNumber(phone)
+                "Ravi's booksIssued (via first variable): "
+                + ravi.booksIssued
+        );
+
+        System.out.println(
+                "duplicate == ravi: "
+                + (duplicate == ravi)
+        );
+
+        System.out.println(
+                "separate == ravi: "
+                + (separate == ravi)
         );
     }
 }

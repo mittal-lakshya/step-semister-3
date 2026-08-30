@@ -1,35 +1,61 @@
 public class Question_1 {
 
-    public static void countVowelsAndConsonants(String text) {
+    static class PlacementRecord {
 
-        int vowels = 0;
-        int consonants = 0;
+        String studentName;
+        String company;
+        double packageLpa;
 
-        for (int i = 0; i < text.length(); i++) {
+        PlacementRecord(
+                String studentName,
+                String company,
+                double packageLpa) {
 
-            char ch = Character.toLowerCase(text.charAt(i));
-
-            if (ch == 'a' || ch == 'e' || ch == 'i'
-                    || ch == 'o' || ch == 'u') {
-
-                vowels++;
-
-            } else if (ch >= 'a' && ch <= 'z') {
-
-                consonants++;
-            }
+            this.studentName = studentName;
+            this.company = company;
+            this.packageLpa = packageLpa;
         }
 
-        System.out.println(
-                "Vowels: " + vowels
-                + " | Consonants: " + consonants
-        );
+        void printRecord() {
+
+            System.out.println(
+                    studentName
+                    + " -> "
+                    + company
+                    + " @ "
+                    + packageLpa
+                    + " LPA"
+            );
+        }
     }
+
 
     public static void main(String[] args) {
 
-        String text = "Java Programming";
+        PlacementRecord[] records = {
 
-        countVowelsAndConsonants(text);
+                new PlacementRecord(
+                        "Ravi",
+                        "TCS",
+                        4.5
+                ),
+
+                new PlacementRecord(
+                        "Anitha",
+                        "Zoho",
+                        6.2
+                ),
+
+                new PlacementRecord(
+                        "Karthik",
+                        "Infosys",
+                        4.0
+                )
+        };
+
+        for (int i = 0; i < records.length; i++) {
+
+            records[i].printRecord();
+        }
     }
 }

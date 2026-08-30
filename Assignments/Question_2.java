@@ -1,34 +1,90 @@
 public class Question_2 {
 
-    public static String reverseEachWord(String sentence) {
+    static class PayrollAccount {
 
-        String[] words = sentence.split(" ");
+        private double basicSalary;
+        private double bonus;
 
-        StringBuilder result = new StringBuilder();
 
-        for (int i = 0; i < words.length; i++) {
+        public PayrollAccount(double openingBasicSalary) {
 
-            StringBuilder reversedWord =
-                    new StringBuilder(words[i]);
+            if (openingBasicSalary < 0) {
 
-            reversedWord.reverse();
+                System.out.println(
+                        "Warning: Negative basic salary. "
+                        + "Basic salary set to Rs 0.0"
+                );
 
-            result.append(reversedWord);
+                basicSalary = 0;
 
-            if (i < words.length - 1) {
-                result.append(" ");
+            } else {
+
+                basicSalary = openingBasicSalary;
+            }
+
+            bonus = 0;
+        }
+
+
+        public void creditBonus(double amount) {
+
+            if (amount <= 0) {
+
+                System.out.println(
+                        "Bonus rejected: amount must be positive"
+                );
+
+            } else {
+
+                bonus += amount;
+
+                System.out.println(
+                        "Bonus credited: Rs " + amount
+                );
             }
         }
 
-        return result.toString();
+
+        public void deductTax(double percent) {
+
+            if (percent < 0 || percent > 100) {
+
+                System.out.println(
+                        "Tax rejected: percentage must be between 0 and 100"
+                );
+
+            } else {
+
+                basicSalary =
+                        basicSalary
+                        - (basicSalary * percent / 100);
+
+                System.out.println(
+                        "Tax deducted: " + percent + "%"
+                );
+            }
+        }
+
+
+        public double getNetSalary() {
+
+            return basicSalary + bonus;
+        }
     }
+
 
     public static void main(String[] args) {
 
-        String sentence = "hello club";
+        PayrollAccount account =
+                new PayrollAccount(50000);
+
+        account.creditBonus(5000);
+
+        account.deductTax(10);
 
         System.out.println(
-                reverseEachWord(sentence)
+                "Net salary: Rs "
+                + account.getNetSalary()
         );
     }
 }

@@ -1,32 +1,72 @@
 public class Question_3 {
 
-    public static String validateFileExtension(String filename) {
+    static class Course {
 
-        int dotPosition = filename.lastIndexOf('.');
+        String code;
+        String title;
+        int credits;
+        int labCredits;
 
-        if (dotPosition == -1 || dotPosition == filename.length() - 1) {
-            return "Rejected — invalid file type";
+
+        public Course(
+                String code,
+                String title,
+                int credits,
+                int labCredits) {
+
+            this.code = code;
+            this.title = title;
+            this.credits = credits;
+            this.labCredits = labCredits;
         }
 
-        String extension =
-                filename.substring(dotPosition + 1);
 
-        if (extension.equalsIgnoreCase("pdf")
-                || extension.equalsIgnoreCase("docx")
-                || extension.equalsIgnoreCase("zip")) {
+        public Course(
+                String code,
+                String title,
+                int credits) {
 
-            return "Accepted";
+            this(
+                    code,
+                    title,
+                    credits,
+                    0
+            );
         }
 
-        return "Rejected — invalid file type";
+
+        public int totalCredits() {
+
+            return credits + labCredits;
+        }
     }
+
 
     public static void main(String[] args) {
 
-        String filename = "Assignment1.PDF";
+        Course theoryCourse = new Course(
+                "21CSC201J",
+                "Data Structures",
+                4
+        );
+
+        Course labCourse = new Course(
+                "21CSC205L",
+                "DSA Lab",
+                3,
+                1
+        );
 
         System.out.println(
-                validateFileExtension(filename)
+                theoryCourse.code
+                + " total credits: "
+                + theoryCourse.totalCredits()
+        );
+
+        System.out.println(
+                labCourse.code
+                + " total credits: "
+                + labCourse.totalCredits()
         );
     }
 }

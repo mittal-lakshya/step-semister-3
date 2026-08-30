@@ -1,27 +1,71 @@
 public class Question_3 {
 
-    public static void parseInventoryRecord(String csvLine) {
+    static class Employee {
 
-        String[] fields = csvLine.split(",");
+        String empId;
+        String empName;
+        double salary;
+        boolean isIntern;
 
-        if (fields.length != 3) {
 
-            System.out.println("Invalid Record");
-            return;
+        public Employee(
+                String empId,
+                String empName,
+                double salary) {
+
+            this.empId = empId;
+            this.empName = empName;
+            this.salary = salary;
+            this.isIntern = false;
         }
 
-        System.out.println(
-                "Product: " + fields[0]
-                + " | SKU: " + fields[1]
-                + " | Qty: " + fields[2]
-        );
+
+        public Employee(
+                String empId,
+                String empName) {
+
+            this(
+                    empId,
+                    empName,
+                    0
+            );
+
+            this.isIntern = true;
+        }
+
+
+        public void printProfile() {
+
+            System.out.println(
+                    empId
+                    + " | "
+                    + empName
+                    + " | Rs "
+                    + salary
+                    + " | Intern: "
+                    + isIntern
+            );
+        }
     }
+
 
     public static void main(String[] args) {
 
-        String csvLine =
-                "Wireless Mouse,WM-2201,150";
+        Employee permanentEmployee =
+                new Employee(
+                        "E-101",
+                        "Divya",
+                        65000
+                );
 
-        parseInventoryRecord(csvLine);
+        Employee internEmployee =
+                new Employee(
+                        "E-102",
+                        "Arjun"
+                );
+
+        permanentEmployee.printProfile();
+
+        internEmployee.printProfile();
     }
 }

@@ -1,93 +1,43 @@
 public class Question_5 {
 
-    public static String normalizeReference(String raw) {
+    static class Student {
 
-        String reference = raw.trim();
+        String name;
+        int attendance;
 
-        if (reference.length() < 3) {
-            return reference;
-        }
+        static String collegeName =
+                "SRM Institute of Science and Technology";
 
-        String bankCode =
-                reference.substring(0, 3).toUpperCase();
-
-        String remaining =
-                reference.substring(3);
-
-        return bankCode + remaining;
-    }
+        static int studentCount = 0;
 
 
-    public static String validateAndFormat(String reference) {
+        Student(String name, int attendance) {
 
-        if (reference.length() != 14) {
+            this.name = name;
+            this.attendance = attendance;
 
-            return "Invalid: wrong length";
+            studentCount++;
         }
 
 
-        // Check first 3 characters are letters
-        for (int i = 0; i < 3; i++) {
+        static void printCollegeInfo() {
 
-            if (!Character.isLetter(reference.charAt(i))) {
-
-                return "Invalid: bank code must be 3 letters";
-            }
+            System.out.println(collegeName);
+            System.out.println(
+                    "Students created: " + studentCount
+            );
         }
-
-
-        // Check remaining 11 characters are digits
-        for (int i = 3; i < reference.length(); i++) {
-
-            if (!Character.isDigit(reference.charAt(i))) {
-
-                return "Invalid: body must contain only digits";
-            }
-        }
-
-
-        String bankCode =
-                reference.substring(0, 3);
-
-        String date =
-                reference.substring(3, 9);
-
-        String sequence =
-                reference.substring(9, 14);
-
-
-        String formattedDate =
-                date.substring(0, 2)
-                + "/"
-                + date.substring(2, 4)
-                + "/"
-                + date.substring(4, 6);
-
-
-        StringBuilder result = new StringBuilder();
-
-        result.append("[");
-        result.append(bankCode);
-        result.append("] DATE: ");
-        result.append(formattedDate);
-        result.append(" | SEQ: ");
-        result.append(sequence);
-
-        return result.toString();
     }
 
 
     public static void main(String[] args) {
 
-        String rawReference =
-                " hdf03022600042 ";
+        Student student1 =
+                new Student("Ravi", 90);
 
-        String normalizedReference =
-                normalizeReference(rawReference);
+        Student student2 =
+                new Student("Anitha", 95);
 
-        String result =
-                validateAndFormat(normalizedReference);
-
-        System.out.println(result);
+        Student.printCollegeInfo();
     }
 }

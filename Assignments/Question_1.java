@@ -1,18 +1,67 @@
 public class Question_1 {
 
-    public static void checkPinLength(String pin) {
+    static class BookInventory {
 
-        if (pin.length() != 4) {
-            System.out.println("Invalid PIN — must be exactly 4 digits.");
-        } else {
-            System.out.println("PIN length OK.");
+        String title;
+        String author;
+        int copiesAvailable;
+
+        BookInventory(
+                String title,
+                String author,
+                int copiesAvailable) {
+
+            this.title = title;
+            this.author = author;
+            this.copiesAvailable = copiesAvailable;
+        }
+
+        void printEntry() {
+
+            System.out.println(
+                    title
+                    + " by "
+                    + author
+                    + " - "
+                    + copiesAvailable
+                    + " copies available"
+            );
         }
     }
 
+
     public static void main(String[] args) {
 
-        String pin = "4820";
+        BookInventory[] books = {
 
-        checkPinLength(pin);
+                new BookInventory(
+                        "Clean Code",
+                        "Robert C. Martin",
+                        3
+                ),
+
+                new BookInventory(
+                        "Effective Java",
+                        "Joshua Bloch",
+                        5
+                ),
+
+                new BookInventory(
+                        "Refactoring",
+                        "Martin Fowler",
+                        0
+                ),
+
+                new BookInventory(
+                        "Design Patterns",
+                        "GoF",
+                        2
+                )
+        };
+
+        for (int i = 0; i < books.length; i++) {
+
+            books[i].printEntry();
+        }
     }
 }
