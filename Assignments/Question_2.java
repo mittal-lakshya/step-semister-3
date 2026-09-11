@@ -1,42 +1,135 @@
 public class Question_2 {
 
-    static class Item {
+```
+static class AccessChecker {
 
-        String itemName;
-        int stock;
+    public static String classifyAccess(
+            String fieldModifier,
+            String accessorContext
+    ) {
 
-        public Item(String itemName, int stock) {
+        if (fieldModifier.equals("private")) {
 
-            this.itemName = itemName;
-            this.stock = stock;
+            if (accessorContext.equals("SAME_CLASS")) {
+
+                return "ALLOWED";
+
+            } else {
+
+                return "DENIED";
+            }
         }
 
-        public void restock(int stock) {
 
-            this.stock = this.stock + stock;
+        if (fieldModifier.equals("default")) {
+
+            if (accessorContext.equals("SAME_CLASS")
+                    || accessorContext.equals("SAME_PACKAGE")) {
+
+                return "ALLOWED";
+
+            } else {
+
+                return "DENIED";
+            }
         }
+
+
+        if (fieldModifier.equals("protected")) {
+
+            if (accessorContext.equals("SAME_CLASS")
+                    || accessorContext.equals("SAME_PACKAGE")
+                    || accessorContext.equals(
+                            "SUBCLASS_DIFFERENT_PACKAGE_OWN_TYPE")) {
+
+                return "ALLOWED";
+
+            } else {
+
+                return "DENIED";
+            }
+        }
+
+
+        if (fieldModifier.equals("public")) {
+
+            return "ALLOWED";
+        }
+
+
+        return "DENIED";
     }
 
 
-    public static void main(String[] args) {
+    public static String firstDeniedAttempt(
+            String[][] attempts
+    ) {
 
-        Item[] items = {
+        for (int i = 0; i < attempts.length; i++) {
 
-                new Item("Samosa", 15),
-                new Item("Tea Powder", 40),
-                new Item("Bread", 8),
-                new Item("Biscuit Packs", 25)
-        };
+            String modifier = attempts[i][0];
+            String context = attempts[i][1];
 
-        for (int i = 0; i < items.length; i++) {
+            String result =
+                    classifyAccess(modifier, context);
 
-            items[i].restock(20);
 
-            System.out.println(
-                    items[i].itemName
-                    + " | Final Stock: "
-                    + items[i].stock
-            );
+            if (result.equals("DENIED")) {
+
+                return modifier
+                        + " via "
+                        + context
+                        + " (attempt #"
+                        + (i + 1)
+                        + ")";
+            }
         }
+
+
+        return "None Denied";
     }
+}
+
+
+public static void main(String[] args) {
+
+    String[][] attempts = {
+            {
+                    "public",
+                    "SUBCLASS_DIFFERENT_PACKAGE_PARENT_TYPE"
+            },
+            {
+                    "protected",
+                    "SUBCLASS_DIFFERENT_PACKAGE_PARENT_TYPE"
+            },
+            {
+                    "protected",
+                    "SUBCLASS_DIFFERENT_PACKAGE_OWN_TYPE"
+            }
+    };
+
+
+    System.out.println(
+            AccessChecker.firstDeniedAttempt(attempts)
+    );
+
+
+    String[][] attempts2 = {
+            {
+                    "public",
+                    "SUBCLASS_DIFFERENT_PACKAGE_OWN_TYPE"
+            },
+            {
+                    "protected",
+                    "SUBCLASS_DIFFERENT_PACKAGE_OWN_TYPE"
+            }
+    };
+
+
+    System.out.println(
+            AccessChecker.firstDeniedAttempt(attempts2)
+    );
+}
+```
+
 }

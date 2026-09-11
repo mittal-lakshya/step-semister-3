@@ -1,80 +1,72 @@
 public class Question_3 {
 
-    static class FeeAccount {
+    static class CineScreen {
 
-        String regNo;
-        double totalFee;
+        private int seatsTotal;
+        private int seatsAvailable;
 
-        public FeeAccount(
-                String regNo,
-                double totalFee) {
 
-            this.regNo = regNo;
-            this.totalFee = totalFee;
-        }
+        public CineScreen(int seatsTotal) {
 
-        public final double calculateLateFee(int daysLate) {
+            if (seatsTotal <= 0) {
 
-            return totalFee * 0.01 * daysLate;
-        }
-
-        public final void printSummary(int daysLate) {
-
-            if (daysLate <= 0) {
-
-                System.out.println(
-                        regNo
-                        + " - On time, no late fee"
-                );
-
-            } else {
-
-                double lateFee =
-                        calculateLateFee(daysLate);
-
-                System.out.println(
-                        regNo
-                        + " | Total Fee: Rs "
-                        + totalFee
-                        + " | Late Fee: Rs "
-                        + lateFee
-                );
+                throw new IllegalArgumentException();
             }
+
+
+            this.seatsTotal = seatsTotal;
+            this.seatsAvailable = seatsTotal;
+        }
+
+
+        public void bookSeat() {
+
+            if (seatsAvailable > 0) {
+
+                seatsAvailable--;
+            }
+        }
+
+
+        public void cancelBooking() {
+
+            if (seatsAvailable < seatsTotal) {
+
+                seatsAvailable++;
+            }
+        }
+
+
+        public int getSeatsAvailable() {
+
+            return seatsAvailable;
         }
     }
 
+
     public static void main(String[] args) {
 
-        String[] regNos = {
-                "RA001",
-                "RA002",
-                "RA003",
-                "RA004"
-        };
+        CineScreen c =
+                new CineScreen(2);
 
-        double[] totalFees = {
-                200000,
-                150000,
-                180000,
-                220000
-        };
 
-        int[] daysLate = {
-                10,
-                0,
-                -2,
-                5
-        };
+        c.bookSeat();
+        c.bookSeat();
+        c.bookSeat();
 
-        for (int i = 0; i < regNos.length; i++) {
 
-            FeeAccount account =
-                    new FeeAccount(
-                            regNos[i],
-                            totalFees[i]
-                    );
+        System.out.println(
+                c.getSeatsAvailable()
+        );
 
-            account.printSummary(daysLate[i]);
-        }
+
+        c.cancelBooking();
+        c.cancelBooking();
+        c.cancelBooking();
+
+
+        System.out.println(
+                c.getSeatsAvailable()
+        );
     }
 }

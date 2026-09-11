@@ -1,51 +1,79 @@
 public class Question_4 {
 
-    static class SrmStudent {
+    static class MovieBookingProfile {
 
-        static String collegeName;
-        static String academicYear;
+        private String name;
+        private boolean confirmed;
+        private String otp;
 
-        String name;
 
+        public MovieBookingProfile() {
 
-        static {
-
-            collegeName =
-                    "SRM Institute of Science and Technology";
-
-            academicYear =
-                    "2026-27";
-
-            System.out.println("College info loaded");
         }
 
 
-        public SrmStudent(String name) {
+        public MovieBookingProfile(String name) {
+
+            this();
 
             this.name = name;
+        }
 
-            System.out.println(
-                    "Student record created: "
-                    + this.name
-            );
+
+        public String getName() {
+
+            return name;
+        }
+
+
+        public void setName(String name) {
+
+            this.name = name;
+        }
+
+
+        public boolean isConfirmed() {
+
+            return confirmed;
+        }
+
+
+        public void setConfirmed(
+                boolean confirmed
+        ) {
+
+            this.confirmed = confirmed;
+        }
+
+
+        public void setOtp(String otp) {
+
+            this.otp = otp;
         }
     }
 
 
     public static void main(String[] args) {
 
-        String[] names = {
-                "Ravi",
-                "Meera",
-                "Karthik",
-                "Divya",
-                "Anitha"
-        };
+        MovieBookingProfile p =
+                new MovieBookingProfile(
+                        "Rahul Dev"
+                );
 
-        for (int i = 0; i < names.length; i++) {
 
-            SrmStudent student =
-                    new SrmStudent(names[i]);
-        }
+        System.out.println(
+                p.getName()
+        );
+
+
+        p.setConfirmed(true);
+
+
+        System.out.println(
+                p.isConfirmed()
+        );
+
+
+        p.setOtp("4471");
     }
 }

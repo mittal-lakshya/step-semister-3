@@ -1,79 +1,192 @@
 public class Question_5 {
 
-    static class FeeAccount {
+    static final class BookingReceipt {
 
-        public void pay(double amount) {
+        private final String bookingId;
+        private final String[] seatNumbers;
 
-            System.out.println(
-                    "Paid in one go (day-scholar account)"
+
+        public BookingReceipt(
+                String bookingId,
+                String[] seatNumbers
+        ) {
+
+            this.bookingId = bookingId;
+            this.seatNumbers = seatNumbers.clone();
+        }
+
+
+        public String[] getSeatNumbers() {
+
+            return seatNumbers.clone();
+        }
+
+
+        public BookingReceipt withUpdatedSeat(
+                int index,
+                String newSeat
+        ) {
+
+            String[] updatedSeats =
+                    seatNumbers.clone();
+
+
+            updatedSeats[index] = newSeat;
+
+
+            return new BookingReceipt(
+                    bookingId,
+                    updatedSeats
             );
         }
     }
 
 
-    static class HostelFeeAccount extends FeeAccount {
+    static class GroupBookingReceipt
+            extends BookingReceipt {
 
-        @Override
-        public void pay(double amount) {
+        private final int groupSize;
 
-            System.out.println(
-                    "Paid in two installments (hostel account)"
+
+        public GroupBookingReceipt(
+                String bookingId,
+                String[] seatNumbers,
+                int groupSize
+        ) {
+
+            super(
+                    bookingId,
+                    seatNumbers
             );
+
+            this.groupSize = groupSize;
         }
     }
 
 
-    public static void processPayment(
-            FeeAccount account,
-            double amount) {
+    static class SettlementProcessor {
 
-        if (account instanceof HostelFeeAccount) {
+        public static String processNightlySettlement(
+                BookingReceipt[] receipts
+        ) {
 
-            account.pay(amount);
+            int processed = 0;
+            int nullSkipped = 0;
+            int group = 0;
+            int individual = 0;
 
-        } else {
 
-            account.pay(amount);
+            for (int i = 0; i < receipts.length; i++) {
+
+                BookingReceipt receipt =
+                        receipts[i];
+
+
+                if (receipt == null) {
+
+                    nullSkipped++;
+
+                    continue;
+                }
+
+
+                processed++;
+
+
+                if (receipt instanceof GroupBookingReceipt) {
+
+                    group++;
+
+                } else {
+
+                    individual++;
+                }
+            }
+
+
+            return processed
+                    + " processed | "
+                    + nullSkipped
+                    + " null skipped | "
+                    + group
+                    + " group | "
+                    + individual
+                    + " individual";
         }
     }
 
 
     public static void main(String[] args) {
 
-        FeeAccount[] accounts = {
-
-                new HostelFeeAccount(),
-                new HostelFeeAccount(),
-                new FeeAccount(),
-                new FeeAccount()
-        };
-
-        double amount = 60000;
-
-        int hostelAccounts = 0;
-        int dayScholarAccounts = 0;
+        BookingReceipt b =
+                new BookingReceipt(
+                        "CH-1001",
+                        new String[]{
+                                "A1",
+                                "A2"
+                        }
+                );
 
 
-        for (int i = 0; i < accounts.length; i++) {
+        String[] seats =
+                b.getSeatNumbers();
 
-            processPayment(accounts[i], amount);
 
-            if (accounts[i] instanceof HostelFeeAccount) {
-
-                hostelAccounts++;
-
-            } else {
-
-                dayScholarAccounts++;
-            }
-        }
+        seats[0] = "X";
 
 
         System.out.println(
-                "Hostel accounts processed: "
-                + hostelAccounts
-                + " | Day-scholar accounts processed: "
-                + dayScholarAccounts
+                b.getSeatNumbers()[0]
+        );
+
+
+        BookingReceipt updated =
+                b.withUpdatedSeat(
+                        1,
+                        "A3"
+                );
+
+
+        System.out.println(
+                b.getSeatNumbers()[0]
+                        + ", "
+                        + b.getSeatNumbers()[1]
+        );
+
+
+        System.out.println(
+                updated.getSeatNumbers()[0]
+                        + ", "
+                        + updated.getSeatNumbers()[1]
+        );
+
+
+        BookingReceipt[] receipts = {
+
+                new GroupBookingReceipt(
+                        "CH-2002",
+                        new String[]{
+                                "B1",
+                                "B2"
+                        },
+                        2
+                ),
+
+                null,
+
+                new BookingReceipt(
+                        "CH-3003",
+                        new String[]{
+                                "C1"
+                        }
+                )
+        };
+
+
+        System.out.println(
+                SettlementProcessor.processNightlySettlement(
+                        receipts
+                )
         );
     }
 }
