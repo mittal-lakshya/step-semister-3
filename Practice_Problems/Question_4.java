@@ -1,79 +1,150 @@
 public class Question_4 {
 
-    static class MovieBookingProfile {
+    static class LibraryMember {
 
-        private String name;
-        private boolean confirmed;
-        private String otp;
-
-
-        public MovieBookingProfile() {
-
-        }
+        String memberId;
+        int borrowLimit;
+        int booksBorrowed;
 
 
-        public MovieBookingProfile(String name) {
-
-            this();
-
-            this.name = name;
-        }
-
-
-        public String getName() {
-
-            return name;
-        }
-
-
-        public void setName(String name) {
-
-            this.name = name;
-        }
-
-
-        public boolean isConfirmed() {
-
-            return confirmed;
-        }
-
-
-        public void setConfirmed(
-                boolean confirmed
+        public LibraryMember(
+                String memberId,
+                int borrowLimit
         ) {
 
-            this.confirmed = confirmed;
+            if (memberId == null
+                    || memberId.trim().isEmpty()
+                    || memberId.length() < 4) {
+
+                throw new IllegalArgumentException(
+                        "Invalid member ID"
+                );
+            }
+
+            this.memberId = memberId;
+            this.borrowLimit = borrowLimit;
+            this.booksBorrowed = 0;
         }
 
 
-        public void setOtp(String otp) {
+        public void borrowBook() {
 
-            this.otp = otp;
+            if (booksBorrowed < borrowLimit) {
+
+                booksBorrowed++;
+            }
         }
+
+
+        public int getBooksBorrowed() {
+
+            return booksBorrowed;
+        }
+
+
+        public String displayInfo() {
+
+            return "General | Books: "
+                    + booksBorrowed;
+        }
+    }
+
+
+    static class StudentMember
+            extends LibraryMember {
+
+        String course;
+
+
+        public StudentMember(
+                String memberId,
+                int borrowLimit,
+                String course
+        ) {
+
+            super(
+                    memberId,
+                    borrowLimit
+            );
+
+            this.course = course;
+        }
+
+
+        @Override
+        public String displayInfo() {
+
+            return "Student | Course: "
+                    + course
+                    + " | Books: "
+                    + booksBorrowed;
+        }
+    }
+
+
+    public static String batchPrint(
+            LibraryMember[] members
+    ) {
+
+        StringBuilder result =
+                new StringBuilder();
+
+
+        for (int i = 0; i < members.length; i++) {
+
+            result.append(
+                    members[i].displayInfo()
+            );
+
+
+            if (members[i]
+                    instanceof StudentMember) {
+
+                StudentMember student =
+                        (StudentMember) members[i];
+
+
+                result.append(
+                        " [Course via downcast: "
+                        + student.course
+                        + "]"
+                );
+            }
+
+
+            result.append(" | ");
+        }
+
+
+        return result.toString();
     }
 
 
     public static void main(String[] args) {
 
-        MovieBookingProfile p =
-                new MovieBookingProfile(
-                        "Rahul Dev"
+        LibraryMember member =
+                new LibraryMember(
+                        "LB5",
+                        3
                 );
 
 
+        StudentMember student =
+                new StudentMember(
+                        "STU6",
+                        3,
+                        "ECE"
+                );
+
+
+        LibraryMember[] members = {
+                member,
+                student
+        };
+
+
         System.out.println(
-                p.getName()
+                batchPrint(members)
         );
-
-
-        p.setConfirmed(true);
-
-
-        System.out.println(
-                p.isConfirmed()
-        );
-
-
-        p.setOtp("4471");
     }
 }

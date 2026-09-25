@@ -1,135 +1,285 @@
 public class Question_2 {
 
-```
-static class AccessChecker {
+    static class GymMember {
 
-    public static String classifyAccess(
-            String fieldModifier,
-            String accessorContext
-    ) {
+        String memberId;
+        int monthlyFee;
+        int sessionsAttended;
 
-        if (fieldModifier.equals("private")) {
 
-            if (accessorContext.equals("SAME_CLASS")) {
+        public GymMember(
+                String memberId,
+                int monthlyFee
+        ) {
 
-                return "ALLOWED";
+            if (memberId == null
+                    || memberId.trim().isEmpty()
+                    || memberId.length() < 4) {
 
-            } else {
-
-                return "DENIED";
+                throw new IllegalArgumentException(
+                        "Invalid member ID"
+                );
             }
+
+            this.memberId = memberId;
+            this.monthlyFee = monthlyFee;
+            this.sessionsAttended = 0;
         }
 
 
-        if (fieldModifier.equals("default")) {
+        public void attendSession() {
 
-            if (accessorContext.equals("SAME_CLASS")
-                    || accessorContext.equals("SAME_PACKAGE")) {
-
-                return "ALLOWED";
-
-            } else {
-
-                return "DENIED";
-            }
+            sessionsAttended++;
         }
 
 
-        if (fieldModifier.equals("protected")) {
+        public int getSessionsAttended() {
 
-            if (accessorContext.equals("SAME_CLASS")
-                    || accessorContext.equals("SAME_PACKAGE")
-                    || accessorContext.equals(
-                            "SUBCLASS_DIFFERENT_PACKAGE_OWN_TYPE")) {
-
-                return "ALLOWED";
-
-            } else {
-
-                return "DENIED";
-            }
+            return sessionsAttended;
         }
 
 
-        if (fieldModifier.equals("public")) {
+        public String displayInfo() {
 
-            return "ALLOWED";
+            return "Standard Member | Sessions: "
+                    + sessionsAttended;
         }
-
-
-        return "DENIED";
     }
 
 
-    public static String firstDeniedAttempt(
-            String[][] attempts
-    ) {
+    static class PremiumMember
+            extends GymMember {
 
-        for (int i = 0; i < attempts.length; i++) {
-
-            String modifier = attempts[i][0];
-            String context = attempts[i][1];
-
-            String result =
-                    classifyAccess(modifier, context);
+        String trainerName;
 
 
-            if (result.equals("DENIED")) {
+        public PremiumMember(
+                String memberId,
+                int monthlyFee,
+                String trainerName
+        ) {
 
-                return modifier
-                        + " via "
-                        + context
-                        + " (attempt #"
-                        + (i + 1)
-                        + ")";
-            }
+            super(
+                    memberId,
+                    monthlyFee
+            );
+
+            this.trainerName = trainerName;
         }
 
 
-        return "None Denied";
+        @Override
+        public String displayInfo() {
+
+            return "Premium Member | Trainer: "
+                    + trainerName
+                    + " | Sessions: "
+                    + sessionsAttended;
+        }
     }
-}
 
 
-public static void main(String[] args) {
+    static class EliteMember
+            extends PremiumMember {
 
-    String[][] attempts = {
-            {
-                    "public",
-                    "SUBCLASS_DIFFERENT_PACKAGE_PARENT_TYPE"
-            },
-            {
-                    "protected",
-                    "SUBCLASS_DIFFERENT_PACKAGE_PARENT_TYPE"
-            },
-            {
-                    "protected",
-                    "SUBCLASS_DIFFERENT_PACKAGE_OWN_TYPE"
-            }
-    };
+        String lockerNumber;
 
 
-    System.out.println(
-            AccessChecker.firstDeniedAttempt(attempts)
-    );
+        public EliteMember(
+                String memberId,
+                int monthlyFee,
+                String trainerName,
+                String lockerNumber
+        ) {
+
+            super(
+                    memberId,
+                    monthlyFee,
+                    trainerName
+            );
+
+            this.lockerNumber = lockerNumber;
+        }
 
 
-    String[][] attempts2 = {
-            {
-                    "public",
-                    "SUBCLASS_DIFFERENT_PACKAGE_OWN_TYPE"
-            },
-            {
-                    "protected",
-                    "SUBCLASS_DIFFERENT_PACKAGE_OWN_TYPE"
-            }
-    };
+        @Override
+        public String displayInfo() {
+
+            return "Elite Member | Trainer: "
+                    + trainerName
+                    + " | Locker: "
+                    + lockerNumber
+                    + " | Sessions: "
+                    + sessionsAttended;
+        }
+    }
 
 
-    System.out.println(
-            AccessChecker.firstDeniedAttempt(attempts2)
-    );
-}
-```
+    static class GroupClassMember
+            extends GymMember {
 
+        String className;
+
+
+        public GroupClassMember(
+                String memberId,
+                int monthlyFee,
+                String className
+        ) {
+
+            super(
+                    memberId,
+                    monthlyFee
+            );
+
+            this.className = className;
+        }
+
+
+        @Override
+        public String displayInfo() {
+
+            return "Group Class Member | Class: "
+                    + className
+                    + " | Sessions: "
+                    + sessionsAttended;
+        }
+    }
+
+
+    public static String classifyGeneration(
+            GymMember member
+    ) {
+
+        if (member instanceof EliteMember) {
+
+            return "Multilevel descendant (3 generations deep)";
+        }
+
+
+        if (member instanceof GroupClassMember) {
+
+            return "Hierarchical sibling (independent branch)";
+        }
+
+
+        if (member instanceof PremiumMember) {
+
+            return "Premium branch";
+        }
+
+
+        return "Standard Member";
+    }
+
+
+    public static int getTotalSessionsAttended(
+            GymMember[] members
+    ) {
+
+        int total = 0;
+
+
+        for (int i = 0; i < members.length; i++) {
+
+            total += members[i].getSessionsAttended();
+        }
+
+
+        return total;
+    }
+
+
+    public static void main(String[] args) {
+
+        GymMember member =
+                new GymMember(
+                        "MEM1",
+                        1000
+                );
+
+
+        PremiumMember premium =
+                new PremiumMember(
+                        "MEM2",
+                        2000,
+                        "Coach Riya"
+                );
+
+
+        EliteMember elite =
+                new EliteMember(
+                        "MEM3",
+                        3000,
+                        "Coach Arjun",
+                        "L12"
+                );
+
+
+        GroupClassMember group =
+                new GroupClassMember(
+                        "MEM4",
+                        1500,
+                        "Zumba"
+                );
+
+
+        System.out.println(
+                member.displayInfo()
+        );
+
+
+        System.out.println(
+                premium.displayInfo()
+        );
+
+
+        System.out.println(
+                elite.displayInfo()
+        );
+
+
+        System.out.println(
+                group.displayInfo()
+        );
+
+
+        System.out.println(
+                classifyGeneration(elite)
+        );
+
+
+        System.out.println(
+                classifyGeneration(group)
+        );
+
+
+        premium.attendSession();
+        premium.attendSession();
+        premium.attendSession();
+
+
+        elite.attendSession();
+        elite.attendSession();
+
+
+        group.attendSession();
+        group.attendSession();
+        group.attendSession();
+        group.attendSession();
+
+
+        GymMember[] members = {
+                premium,
+                elite,
+                group
+        };
+
+
+        System.out.println(
+                getTotalSessionsAttended(
+                        members
+                )
+        );
+    }
 }

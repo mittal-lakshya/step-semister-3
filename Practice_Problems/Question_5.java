@@ -1,191 +1,239 @@
 public class Question_5 {
 
-    static final class BookingReceipt {
+    static class LibraryMember {
 
-        private final String bookingId;
-        private final String[] seatNumbers;
+        static int membersEnrolled = 0;
+
+        final String memberNumber;
+
+        int borrowLimit;
+        int booksBorrowed;
 
 
-        public BookingReceipt(
-                String bookingId,
-                String[] seatNumbers
+        public LibraryMember(
+                int borrowLimit
         ) {
 
-            this.bookingId = bookingId;
-            this.seatNumbers = seatNumbers.clone();
+            membersEnrolled++;
+
+
+            memberNumber =
+                    "LIB-"
+                    + (100 + membersEnrolled);
+
+
+            this.borrowLimit = borrowLimit;
+
+            this.booksBorrowed = 0;
         }
 
 
-        public String[] getSeatNumbers() {
+        public void borrowBook() {
 
-            return seatNumbers.clone();
+            if (booksBorrowed < borrowLimit) {
+
+                booksBorrowed++;
+            }
         }
 
 
-        public BookingReceipt withUpdatedSeat(
-                int index,
-                String newSeat
+        public void borrowBook(
+                String genre
         ) {
 
-            String[] updatedSeats =
-                    seatNumbers.clone();
-
-
-            updatedSeats[index] = newSeat;
-
-
-            return new BookingReceipt(
-                    bookingId,
-                    updatedSeats
-            );
-        }
-    }
-
-
-    static class GroupBookingReceipt
-            extends BookingReceipt {
-
-        private final int groupSize;
-
-
-        public GroupBookingReceipt(
-                String bookingId,
-                String[] seatNumbers,
-                int groupSize
-        ) {
-
-            super(
-                    bookingId,
-                    seatNumbers
+            System.out.println(
+                    "Genre: " + genre
             );
 
-            this.groupSize = groupSize;
+
+            borrowBook();
         }
-    }
 
 
-    static class SettlementProcessor {
-
-        public static String processNightlySettlement(
-                BookingReceipt[] receipts
+        public static boolean isValidRenewalCode(
+                String code
         ) {
 
-            int processed = 0;
-            int nullSkipped = 0;
-            int group = 0;
-            int individual = 0;
+            if (code == null
+                    || code.length() != 4) {
 
-
-            for (int i = 0; i < receipts.length; i++) {
-
-                BookingReceipt receipt =
-                        receipts[i];
-
-
-                if (receipt == null) {
-
-                    nullSkipped++;
-
-                    continue;
-                }
-
-
-                processed++;
-
-
-                if (receipt instanceof GroupBookingReceipt) {
-
-                    group++;
-
-                } else {
-
-                    individual++;
-                }
+                return false;
             }
 
 
-            return processed
-                    + " processed | "
-                    + nullSkipped
-                    + " null skipped | "
-                    + group
-                    + " group | "
-                    + individual
-                    + " individual";
+            if (code.charAt(0) != 'R') {
+
+                return false;
+            }
+
+
+            if (!Character.isDigit(
+                    code.charAt(1)
+            )) {
+
+                return false;
+            }
+
+
+            if (!Character.isDigit(
+                    code.charAt(2)
+            )) {
+
+                return false;
+            }
+
+
+            if (!Character.isUpperCase(
+                    code.charAt(3)
+            )) {
+
+                return false;
+            }
+
+
+            return true;
         }
+
+
+        public static int getMembersEnrolled() {
+
+            return membersEnrolled;
+        }
+    }
+
+
+    static class FacultyMember
+            extends LibraryMember {
+
+        String department;
+
+
+        public FacultyMember(
+                int borrowLimit,
+                String department
+        ) {
+
+            super(borrowLimit);
+
+            this.department = department;
+        }
+    }
+
+
+    public static String processNightlyAudit(
+            LibraryMember[] members
+    ) {
+
+        int processed = 0;
+        int nullSkipped = 0;
+        int faculty = 0;
+        int regular = 0;
+
+
+        for (int i = 0; i < members.length; i++) {
+
+            if (members[i] == null) {
+
+                nullSkipped++;
+
+                continue;
+            }
+
+
+            processed++;
+
+
+            if (members[i]
+                    instanceof FacultyMember) {
+
+                faculty++;
+
+            } else {
+
+                regular++;
+            }
+        }
+
+
+        return processed
+                + " processed | "
+                + nullSkipped
+                + " null skipped | "
+                + faculty
+                + " faculty | "
+                + regular
+                + " regular";
     }
 
 
     public static void main(String[] args) {
 
-        BookingReceipt b =
-                new BookingReceipt(
-                        "CH-1001",
-                        new String[]{
-                                "A1",
-                                "A2"
-                        }
-                );
-
-
-        String[] seats =
-                b.getSeatNumbers();
-
-
-        seats[0] = "X";
+        LibraryMember m1 =
+                new LibraryMember(3);
 
 
         System.out.println(
-                b.getSeatNumbers()[0]
-        );
-
-
-        BookingReceipt updated =
-                b.withUpdatedSeat(
-                        1,
-                        "A3"
-                );
-
-
-        System.out.println(
-                b.getSeatNumbers()[0]
-                        + ", "
-                        + b.getSeatNumbers()[1]
+                m1.memberNumber
         );
 
 
         System.out.println(
-                updated.getSeatNumbers()[0]
-                        + ", "
-                        + updated.getSeatNumbers()[1]
+                LibraryMember.getMembersEnrolled()
         );
 
 
-        BookingReceipt[] receipts = {
+        System.out.println(
+                LibraryMember.isValidRenewalCode(
+                        "R12A"
+                )
+        );
 
-                new GroupBookingReceipt(
-                        "CH-2002",
-                        new String[]{
-                                "B1",
-                                "B2"
-                        },
-                        2
+
+        System.out.println(
+                LibraryMember.isValidRenewalCode(
+                        "R1A"
+                )
+        );
+
+
+        System.out.println(
+                LibraryMember.isValidRenewalCode(
+                        "X12A"
+                )
+        );
+
+
+        m1.borrowBook();
+
+
+        m1.borrowBook(
+                "Fiction"
+        );
+
+
+        System.out.println(
+                m1.booksBorrowed
+        );
+
+
+        LibraryMember[] members = {
+
+                new FacultyMember(
+                        5,
+                        "Physics"
                 ),
 
                 null,
 
-                new BookingReceipt(
-                        "CH-3003",
-                        new String[]{
-                                "C1"
-                        }
+                new LibraryMember(
+                        3
                 )
         };
 
 
         System.out.println(
-                SettlementProcessor.processNightlySettlement(
-                        receipts
+                processNightlyAudit(
+                        members
                 )
         );
     }

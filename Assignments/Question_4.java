@@ -1,101 +1,149 @@
 public class Question_4 {
 
-```
-static class LibraryMember {
+    static class GymMember {
 
-    private String membershipId;
-    private String name;
-    private boolean premiumMember;
-    private String securityAnswer;
+        String memberId;
+        int monthlyFee;
+        int sessionsAttended;
 
 
-    public LibraryMember() {
+        public GymMember(
+                String memberId,
+                int monthlyFee
+        ) {
 
-    }
+            if (memberId == null
+                    || memberId.trim().isEmpty()
+                    || memberId.length() < 4) {
+
+                throw new IllegalArgumentException(
+                        "Invalid member ID"
+                );
+            }
+
+            this.memberId = memberId;
+            this.monthlyFee = monthlyFee;
+            this.sessionsAttended = 0;
+        }
 
 
-    public String getMembershipId() {
+        public void attendSession() {
 
-        return membershipId;
-    }
+            sessionsAttended++;
+        }
 
 
-    public void setMembershipId(String id) {
+        public int getSessionsAttended() {
 
-        if (membershipId == null) {
+            return sessionsAttended;
+        }
 
-            membershipId = id;
+
+        public String displayInfo() {
+
+            return "Standard | Sessions: "
+                    + sessionsAttended;
         }
     }
 
 
-    public String getName() {
+    static class PremiumMember
+            extends GymMember {
 
-        return name;
+        String trainerName;
+
+
+        public PremiumMember(
+                String memberId,
+                int monthlyFee,
+                String trainerName
+        ) {
+
+            super(
+                    memberId,
+                    monthlyFee
+            );
+
+            this.trainerName = trainerName;
+        }
+
+
+        @Override
+        public String displayInfo() {
+
+            return "Premium | Trainer: "
+                    + trainerName
+                    + " | Sessions: "
+                    + sessionsAttended;
+        }
     }
 
 
-    public void setName(String name) {
+    public static String batchPrint(
+            GymMember[] members
+    ) {
 
-        this.name = name;
-    }
-
-
-    public boolean isPremiumMember() {
-
-        return premiumMember;
-    }
+        StringBuilder result =
+                new StringBuilder();
 
 
-    public void setPremiumMember(boolean premium) {
+        for (int i = 0; i < members.length; i++) {
 
-        premiumMember = premium;
-    }
+            result.append(
+                    members[i].displayInfo()
+            );
 
 
-    public void setSecurityAnswer(String answer) {
+            if (members[i]
+                    instanceof PremiumMember) {
 
-        securityAnswer =
-                Integer.toHexString(
-                        answer.hashCode()
+                PremiumMember premium =
+                        (PremiumMember) members[i];
+
+
+                result.append(
+                        " [Trainer via downcast: "
+                        + premium.trainerName
+                        + "]"
                 );
+            }
+
+
+            result.append(" | ");
+        }
+
+
+        return result.toString();
     }
-}
 
 
-public static void main(String[] args) {
+    public static void main(String[] args) {
 
-    LibraryMember m =
-            new LibraryMember();
-
-
-    m.setMembershipId("LIB-8841");
-    m.setName("Priya Nair");
-    m.setPremiumMember(true);
+        GymMember member =
+                new GymMember(
+                        "MEM6",
+                        1000
+                );
 
 
-    System.out.println(
-            m.getMembershipId()
-    );
+        PremiumMember premium =
+                new PremiumMember(
+                        "MEM7",
+                        2000,
+                        "Coach Riya"
+                );
 
 
-    m.setMembershipId("FAKE-0000");
+        GymMember[] members = {
+                member,
+                premium
+        };
 
 
-    System.out.println(
-            m.getMembershipId()
-    );
-
-
-    System.out.println(
-            m.isPremiumMember()
-    );
-
-
-    m.setSecurityAnswer(
-            "BlueMountain"
-    );
-}
-```
-
+        System.out.println(
+                batchPrint(
+                        members
+                )
+        );
+    }
 }

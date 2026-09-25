@@ -1,153 +1,157 @@
 public class Question_1 {
 
-    static class MovieTicket {
+    static class LibraryMember {
 
-        private String seatNumber;
-        String screenId;
-        protected double ticketPrice;
-        public String movieTitle;
+        String memberId;
+        int borrowLimit;
+        int booksBorrowed;
 
 
-        public MovieTicket(
-                String seatNumber,
-                String screenId,
-                double ticketPrice,
-                String movieTitle
+        public LibraryMember(
+                String memberId,
+                int borrowLimit
         ) {
 
-            this.seatNumber = seatNumber;
-            this.screenId = screenId;
-            this.ticketPrice = ticketPrice;
-            this.movieTitle = movieTitle;
+            if (memberId == null
+                    || memberId.trim().isEmpty()
+                    || memberId.length() < 4) {
+
+                throw new IllegalArgumentException(
+                        "Invalid member ID"
+                );
+            }
+
+            this.memberId = memberId;
+            this.borrowLimit = borrowLimit;
+            this.booksBorrowed = 0;
+        }
+
+
+        public void borrowBook() {
+
+            if (booksBorrowed < borrowLimit) {
+
+                booksBorrowed++;
+            }
+        }
+
+
+        public int getBooksBorrowed() {
+
+            return booksBorrowed;
+        }
+
+
+        public String displayInfo() {
+
+            return "General Member | Books Borrowed: "
+                    + booksBorrowed;
         }
     }
 
 
-    static class AccessChecker {
+    static class StudentMember extends LibraryMember {
 
-        public static String classifyAccess(
-                String fieldModifier,
-                String accessorContext
+        String course;
+
+
+        public StudentMember(
+                String memberId,
+                int borrowLimit,
+                String course
         ) {
 
-            if (fieldModifier.equals("private")) {
+            super(memberId, borrowLimit);
 
-                if (accessorContext.equals("SAME_CLASS")) {
-
-                    return "ALLOWED";
-
-                } else {
-
-                    return "DENIED";
-                }
-            }
-
-
-            if (fieldModifier.equals("default")) {
-
-                if (accessorContext.equals("SAME_CLASS")
-                        || accessorContext.equals("SAME_PACKAGE")) {
-
-                    return "ALLOWED";
-
-                } else {
-
-                    return "DENIED";
-                }
-            }
-
-
-            if (fieldModifier.equals("protected")) {
-
-                if (accessorContext.equals("SAME_CLASS")
-                        || accessorContext.equals("SAME_PACKAGE")) {
-
-                    return "ALLOWED";
-
-                } else {
-
-                    return "DENIED";
-                }
-            }
-
-
-            if (fieldModifier.equals("public")) {
-
-                return "ALLOWED";
-            }
-
-
-            return "DENIED";
+            this.course = course;
         }
 
 
-        public static String summarizeBatch(
-                String[][] attempts
-        ) {
+        @Override
+        public String displayInfo() {
 
-            int allowed = 0;
-            int denied = 0;
+            return "Student Member | Course: "
+                    + course
+                    + " | Books Borrowed: "
+                    + booksBorrowed;
+        }
+    }
 
 
-            for (int i = 0; i < attempts.length; i++) {
+    public static String enrollBatch(
+            String[] memberIds,
+            int borrowLimit
+    ) {
 
-                String modifier = attempts[i][0];
-                String context = attempts[i][1];
+        int enrolled = 0;
+        int rejected = 0;
 
-                String result =
-                        classifyAccess(
-                                modifier,
-                                context
+
+        for (int i = 0; i < memberIds.length; i++) {
+
+            try {
+
+                LibraryMember member =
+                        new LibraryMember(
+                                memberIds[i],
+                                borrowLimit
                         );
 
+                enrolled++;
 
-                if (result.equals("ALLOWED")) {
+            } catch (IllegalArgumentException e) {
 
-                    allowed++;
-
-                } else {
-
-                    denied++;
-                }
+                rejected++;
             }
-
-
-            return "Allowed: "
-                    + allowed
-                    + " | Denied: "
-                    + denied;
         }
+
+
+        return "Enrolled: "
+                + enrolled
+                + " | Rejected: "
+                + rejected;
     }
 
 
     public static void main(String[] args) {
 
-        System.out.println(
-                AccessChecker.classifyAccess(
-                        "private",
-                        "SAME_CLASS"
-                )
-        );
+        LibraryMember member =
+                new LibraryMember(
+                        "STU1",
+                        3
+                );
+
+
+        StudentMember student =
+                new StudentMember(
+                        "STU10",
+                        3,
+                        "CSE"
+                );
+
+
+        student.borrowBook();
+        student.borrowBook();
 
 
         System.out.println(
-                AccessChecker.classifyAccess(
-                        "protected",
-                        "DIFFERENT_PACKAGE"
-                )
+                student.getBooksBorrowed()
         );
 
 
-        String[][] attempts = {
-                {"default", "SAME_PACKAGE"},
-                {"default", "DIFFERENT_PACKAGE"},
-                {"public", "DIFFERENT_PACKAGE"}
+        String[] memberIds = {
+                "STU1",
+                "LB1",
+                "STU2",
+                " ",
+                "STU3"
         };
 
 
         System.out.println(
-                AccessChecker.summarizeBatch(
-                        attempts
+                enrollBatch(
+                        memberIds,
+                        3
                 )
         );
     }

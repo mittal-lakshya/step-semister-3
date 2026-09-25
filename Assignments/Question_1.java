@@ -1,191 +1,159 @@
 public class Question_1 {
 
-```
-static class AccessChecker {
+    static class GymMember {
 
-    public static String classifyAccess(
-            String fieldModifier,
-            String accessorContext
-    ) {
+        String memberId;
+        int monthlyFee;
+        int sessionsAttended;
 
-        if (fieldModifier.equals("private")) {
 
-            if (accessorContext.equals("SAME_CLASS")) {
+        public GymMember(
+                String memberId,
+                int monthlyFee
+        ) {
 
-                return "ALLOWED";
+            if (memberId == null
+                    || memberId.trim().isEmpty()
+                    || memberId.length() < 4) {
 
-            } else {
-
-                return "DENIED";
+                throw new IllegalArgumentException(
+                        "Invalid member ID"
+                );
             }
+
+            this.memberId = memberId;
+            this.monthlyFee = monthlyFee;
+            this.sessionsAttended = 0;
         }
 
 
-        if (fieldModifier.equals("default")) {
+        public void attendSession() {
 
-            if (accessorContext.equals("SAME_CLASS")
-                    || accessorContext.equals("SAME_PACKAGE")) {
-
-                return "ALLOWED";
-
-            } else {
-
-                return "DENIED";
-            }
+            sessionsAttended++;
         }
 
 
-        if (fieldModifier.equals("protected")) {
+        public int getSessionsAttended() {
 
-            if (accessorContext.equals("SAME_CLASS")
-                    || accessorContext.equals("SAME_PACKAGE")) {
-
-                return "ALLOWED";
-
-            } else {
-
-                return "DENIED";
-            }
+            return sessionsAttended;
         }
 
 
-        if (fieldModifier.equals("public")) {
+        public String displayInfo() {
 
-            return "ALLOWED";
+            return "Standard Member | Sessions: "
+                    + sessionsAttended;
         }
-
-
-        return "DENIED";
     }
 
 
-    public static String summarizeByModifier(
-            String[][] attempts
+    static class PremiumMember
+            extends GymMember {
+
+        String trainerName;
+
+
+        public PremiumMember(
+                String memberId,
+                int monthlyFee,
+                String trainerName
+        ) {
+
+            super(
+                    memberId,
+                    monthlyFee
+            );
+
+            this.trainerName = trainerName;
+        }
+
+
+        @Override
+        public String displayInfo() {
+
+            return "Premium Member | Trainer: "
+                    + trainerName
+                    + " | Sessions: "
+                    + sessionsAttended;
+        }
+    }
+
+
+    public static String signUpBatch(
+            String[] memberIds,
+            int monthlyFee
     ) {
 
-        int privateAllowed = 0;
-        int privateDenied = 0;
-
-        int defaultAllowed = 0;
-        int defaultDenied = 0;
-
-        int protectedAllowed = 0;
-        int protectedDenied = 0;
-
-        int publicAllowed = 0;
-        int publicDenied = 0;
+        int signedUp = 0;
+        int rejected = 0;
 
 
-        for (int i = 0; i < attempts.length; i++) {
+        for (int i = 0; i < memberIds.length; i++) {
 
-            String modifier = attempts[i][0];
-            String context = attempts[i][1];
+            try {
 
-            String result =
-                    classifyAccess(modifier, context);
+                GymMember member =
+                        new GymMember(
+                                memberIds[i],
+                                monthlyFee
+                        );
 
+                signedUp++;
 
-            if (modifier.equals("private")) {
+            } catch (IllegalArgumentException e) {
 
-                if (result.equals("ALLOWED")) {
-
-                    privateAllowed++;
-
-                } else {
-
-                    privateDenied++;
-                }
-
-            } else if (modifier.equals("default")) {
-
-                if (result.equals("ALLOWED")) {
-
-                    defaultAllowed++;
-
-                } else {
-
-                    defaultDenied++;
-                }
-
-            } else if (modifier.equals("protected")) {
-
-                if (result.equals("ALLOWED")) {
-
-                    protectedAllowed++;
-
-                } else {
-
-                    protectedDenied++;
-                }
-
-            } else if (modifier.equals("public")) {
-
-                if (result.equals("ALLOWED")) {
-
-                    publicAllowed++;
-
-                } else {
-
-                    publicDenied++;
-                }
+                rejected++;
             }
         }
 
 
-        return "private: "
-                + privateAllowed
-                + " allowed / "
-                + privateDenied
-                + " denied | default: "
-                + defaultAllowed
-                + " allowed / "
-                + defaultDenied
-                + " denied | protected: "
-                + protectedAllowed
-                + " allowed / "
-                + protectedDenied
-                + " denied | public: "
-                + publicAllowed
-                + " allowed / "
-                + publicDenied
-                + " denied";
+        return "Signed Up: "
+                + signedUp
+                + " | Rejected: "
+                + rejected;
     }
-}
 
 
-public static void main(String[] args) {
+    public static void main(String[] args) {
 
-    System.out.println(
-            AccessChecker.classifyAccess(
-                    "private",
-                    "SAME_CLASS"
-            )
-    );
-
-
-    System.out.println(
-            AccessChecker.classifyAccess(
-                    "protected",
-                    "DIFFERENT_PACKAGE"
-            )
-    );
+        GymMember member =
+                new GymMember(
+                        "MEM1",
+                        1000
+                );
 
 
-    String[][] attempts = {
-            {"private", "SAME_CLASS"},
-            {"private", "SAME_PACKAGE"},
-            {"default", "SAME_PACKAGE"},
-            {"default", "DIFFERENT_PACKAGE"},
-            {"protected", "SAME_PACKAGE"},
-            {"protected", "SAME_CLASS"},
-            {"public", "DIFFERENT_PACKAGE"}
-    };
+        PremiumMember premium =
+                new PremiumMember(
+                        "MEM01",
+                        2000,
+                        "Coach Riya"
+                );
 
 
-    System.out.println(
-            AccessChecker.summarizeByModifier(attempts)
-    );
-}
-```
+        premium.attendSession();
+        premium.attendSession();
 
+
+        System.out.println(
+                premium.getSessionsAttended()
+        );
+
+
+        String[] memberIds = {
+                "MEM1",
+                "GM1",
+                "MEM2",
+                " ",
+                "MEM3"
+        };
+
+
+        System.out.println(
+                signUpBatch(
+                        memberIds,
+                        1000
+                )
+        );
+    }
 }

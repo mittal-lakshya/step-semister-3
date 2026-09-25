@@ -1,94 +1,144 @@
 public class Question_5 {
 
-```
-static final class LoanReceipt {
+    static class GymMember {
 
-    private final String memberId;
-    private final String[] bookIds;
+        static int membersEnrolled = 0;
+
+        final String membershipNumber;
+
+        int monthlyFee;
+        int feesPaid;
 
 
-    public LoanReceipt(
-            String memberId,
-            String[] bookIds
-    ) {
+        public GymMember(
+                int monthlyFee
+        ) {
 
-        this.memberId = memberId;
-        this.bookIds = bookIds.clone();
+            membersEnrolled++;
+
+
+            membershipNumber =
+                    "GYM-"
+                    + (2000 + membersEnrolled);
+
+
+            this.monthlyFee = monthlyFee;
+
+            this.feesPaid = 0;
+        }
+
+
+        public void payFee(
+                int amount
+        ) {
+
+            feesPaid += amount;
+        }
+
+
+        public void payFee(
+                int amount,
+                String mode
+        ) {
+
+            System.out.println(
+                    "Payment Mode: " + mode
+            );
+
+
+            payFee(amount);
+        }
+
+
+        public int getFeesPaid() {
+
+            return feesPaid;
+        }
+
+
+        public static boolean isValidReferralCode(
+                String code
+        ) {
+
+            if (code == null
+                    || code.length() != 4) {
+
+                return false;
+            }
+
+
+            if (code.charAt(0) != 'G') {
+
+                return false;
+            }
+
+
+            if (!Character.isDigit(
+                    code.charAt(1)
+            )) {
+
+                return false;
+            }
+
+
+            if (!Character.isDigit(
+                    code.charAt(2)
+            )) {
+
+                return false;
+            }
+
+
+            if (!Character.isUpperCase(
+                    code.charAt(3)
+            )) {
+
+                return false;
+            }
+
+
+            return true;
+        }
+
+
+        public static int getMembersEnrolled() {
+
+            return membersEnrolled;
+        }
     }
 
 
-    public String[] getBookIds() {
+    static class GroupClassMember
+            extends GymMember {
 
-        return bookIds.clone();
+        String className;
+
+
+        public GroupClassMember(
+                int monthlyFee,
+                String className
+        ) {
+
+            super(monthlyFee);
+
+            this.className = className;
+        }
     }
 
 
-    public LoanReceipt withCorrectedBookId(
-            int index,
-            String newId
-    ) {
-
-        String[] correctedIds =
-                bookIds.clone();
-
-        correctedIds[index] = newId;
-
-
-        return new LoanReceipt(
-                memberId,
-                correctedIds
-        );
-    }
-}
-
-
-static class ReferenceOnlyLoanReceipt
-        extends LoanReceipt {
-
-    private final String roomNumber;
-
-
-    public ReferenceOnlyLoanReceipt(
-            String memberId,
-            String[] bookIds,
-            String roomNumber
-    ) {
-
-        super(memberId, bookIds);
-
-        this.roomNumber = roomNumber;
-    }
-}
-
-
-static class CirculationLedger {
-
-    static String branchCode;
-
-
-    static {
-
-        branchCode = "PT-BRANCH";
-    }
-
-
-    public static String processNightlyCirculation(
-            LoanReceipt[] receipts
+    public static String processWeeklyCheckIn(
+            GymMember[] members
     ) {
 
         int processed = 0;
         int nullSkipped = 0;
-        int referenceOnly = 0;
-        int regular = 0;
+        int group = 0;
+        int individual = 0;
 
 
-        for (int i = 0; i < receipts.length; i++) {
+        for (int i = 0; i < members.length; i++) {
 
-            LoanReceipt receipt =
-                    receipts[i];
-
-
-            if (receipt == null) {
+            if (members[i] == null) {
 
                 nullSkipped++;
 
@@ -99,13 +149,14 @@ static class CirculationLedger {
             processed++;
 
 
-            if (receipt instanceof ReferenceOnlyLoanReceipt) {
+            if (members[i]
+                    instanceof GroupClassMember) {
 
-                referenceOnly++;
+                group++;
 
             } else {
 
-                regular++;
+                individual++;
             }
         }
 
@@ -114,86 +165,85 @@ static class CirculationLedger {
                 + " processed | "
                 + nullSkipped
                 + " null skipped | "
-                + referenceOnly
-                + " reference-only | "
-                + regular
-                + " regular";
+                + group
+                + " group | "
+                + individual
+                + " individual";
     }
-}
 
 
-public static void main(String[] args) {
+    public static void main(String[] args) {
 
-    LoanReceipt r =
-            new LoanReceipt(
-                    "LIB-8841",
-                    new String[]{
-                            "BK-100",
-                            "BK-101"
-                    }
-            );
+        GymMember m1 =
+                new GymMember(
+                        1000
+                );
 
 
-    String[] ids =
-            r.getBookIds();
+        System.out.println(
+                m1.membershipNumber
+        );
 
 
-    ids[0] = "HACKED";
+        System.out.println(
+                GymMember.getMembersEnrolled()
+        );
 
 
-    System.out.println(
-            r.getBookIds()[0]
-    );
+        System.out.println(
+                GymMember.isValidReferralCode(
+                        "G45B"
+                )
+        );
 
 
-    LoanReceipt corrected =
-            r.withCorrectedBookId(
-                    1,
-                    "BK-102"
-            );
+        System.out.println(
+                GymMember.isValidReferralCode(
+                        "G4B"
+                )
+        );
 
 
-    System.out.println(
-            r.getBookIds()[0]
-                    + ", "
-                    + r.getBookIds()[1]
-    );
+        System.out.println(
+                GymMember.isValidReferralCode(
+                        "X45B"
+                )
+        );
 
 
-    System.out.println(
-            corrected.getBookIds()[0]
-                    + ", "
-                    + corrected.getBookIds()[1]
-    );
+        m1.payFee(500);
 
 
-    LoanReceipt[] receipts = {
-
-            new ReferenceOnlyLoanReceipt(
-                    "LIB-001",
-                    new String[]{
-                            "BK-200"
-                    },
-                    "Reading Room 3"
-            ),
-
-            null,
-
-            new LoanReceipt(
-                    "LIB-002",
-                    new String[]{
-                            "BK-201"
-                    }
-            )
-    };
+        m1.payFee(
+                500,
+                "UPI"
+        );
 
 
-    System.out.println(
-            CirculationLedger.processNightlyCirculation(
-                    receipts
-            )
-    );
-}
-```
+        System.out.println(
+                m1.getFeesPaid()
+        );
 
+
+        GymMember[] members = {
+
+                new GroupClassMember(
+                        1500,
+                        "Zumba"
+                ),
+
+                null,
+
+                new GymMember(
+                        1000
+                )
+        };
+
+
+        System.out.println(
+                processWeeklyCheckIn(
+                        members
+                )
+        );
+    }
 }
