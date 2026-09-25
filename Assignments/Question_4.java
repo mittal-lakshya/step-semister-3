@@ -1,149 +1,87 @@
 public class Question_4 {
 
-    static class GymMember {
+    static abstract class ClassroomDevice {
 
-        String memberId;
-        int monthlyFee;
-        int sessionsAttended;
+        public ClassroomDevice() {
 
-
-        public GymMember(
-                String memberId,
-                int monthlyFee
-        ) {
-
-            if (memberId == null
-                    || memberId.trim().isEmpty()
-                    || memberId.length() < 4) {
-
-                throw new IllegalArgumentException(
-                        "Invalid member ID"
-                );
-            }
-
-            this.memberId = memberId;
-            this.monthlyFee = monthlyFee;
-            this.sessionsAttended = 0;
         }
 
 
-        public void attendSession() {
-
-            sessionsAttended++;
-        }
-
-
-        public int getSessionsAttended() {
-
-            return sessionsAttended;
-        }
-
-
-        public String displayInfo() {
-
-            return "Standard | Sessions: "
-                    + sessionsAttended;
-        }
+        public abstract String operate();
     }
 
 
-    static class PremiumMember
-            extends GymMember {
+    interface Chargeable {
 
-        String trainerName;
+        String charge();
+
+        String charge(int minutes);
+    }
 
 
-        public PremiumMember(
-                String memberId,
-                int monthlyFee,
-                String trainerName
-        ) {
+    static class Tablet
+            extends ClassroomDevice
+            implements Chargeable {
 
-            super(
-                    memberId,
-                    monthlyFee
-            );
+        String assetTag;
 
-            this.trainerName = trainerName;
+
+        public Tablet(String assetTag) {
+
+            this.assetTag = assetTag;
         }
 
 
         @Override
-        public String displayInfo() {
+        public String operate() {
 
-            return "Premium | Trainer: "
-                    + trainerName
-                    + " | Sessions: "
-                    + sessionsAttended;
-        }
-    }
-
-
-    public static String batchPrint(
-            GymMember[] members
-    ) {
-
-        StringBuilder result =
-                new StringBuilder();
-
-
-        for (int i = 0; i < members.length; i++) {
-
-            result.append(
-                    members[i].displayInfo()
-            );
-
-
-            if (members[i]
-                    instanceof PremiumMember) {
-
-                PremiumMember premium =
-                        (PremiumMember) members[i];
-
-
-                result.append(
-                        " [Trainer via downcast: "
-                        + premium.trainerName
-                        + "]"
-                );
-            }
-
-
-            result.append(" | ");
+            return "Tablet "
+                    + assetTag
+                    + " displaying lesson";
         }
 
 
-        return result.toString();
+        @Override
+        public String charge() {
+
+            return assetTag
+                    + " charging";
+        }
+
+
+        @Override
+        public String charge(
+                int minutes
+        ) {
+
+            return assetTag
+                    + " charging for "
+                    + minutes
+                    + " minutes";
+        }
     }
 
 
     public static void main(String[] args) {
 
-        GymMember member =
-                new GymMember(
-                        "MEM6",
-                        1000
+        Tablet t =
+                new Tablet(
+                        "TAB-5"
                 );
-
-
-        PremiumMember premium =
-                new PremiumMember(
-                        "MEM7",
-                        2000,
-                        "Coach Riya"
-                );
-
-
-        GymMember[] members = {
-                member,
-                premium
-        };
 
 
         System.out.println(
-                batchPrint(
-                        members
-                )
+                t.operate()
+        );
+
+
+        System.out.println(
+                t.charge()
+        );
+
+
+        System.out.println(
+                t.charge(30)
         );
     }
 }

@@ -1,158 +1,103 @@
 public class Question_1 {
 
-    static class LibraryMember {
+    static abstract class Toy {
 
-        String memberId;
-        int borrowLimit;
-        int booksBorrowed;
+        private static int counter = 1000;
+
+        private final String toyId;
 
 
-        public LibraryMember(
-                String memberId,
-                int borrowLimit
-        ) {
+        public Toy() {
 
-            if (memberId == null
-                    || memberId.trim().isEmpty()
-                    || memberId.length() < 4) {
+            counter++;
 
-                throw new IllegalArgumentException(
-                        "Invalid member ID"
-                );
-            }
-
-            this.memberId = memberId;
-            this.borrowLimit = borrowLimit;
-            this.booksBorrowed = 0;
+            toyId = "TOY-" + counter;
         }
 
 
-        public void borrowBook() {
-
-            if (booksBorrowed < borrowLimit) {
-
-                booksBorrowed++;
-            }
-        }
+        public abstract String makeSound();
 
 
-        public int getBooksBorrowed() {
+        public String getToyId() {
 
-            return booksBorrowed;
-        }
-
-
-        public String displayInfo() {
-
-            return "General Member | Books Borrowed: "
-                    + booksBorrowed;
+            return toyId;
         }
     }
 
 
-    static class StudentMember extends LibraryMember {
+    static class ToyCar extends Toy {
 
-        String course;
+        String name;
 
 
-        public StudentMember(
-                String memberId,
-                int borrowLimit,
-                String course
-        ) {
+        public ToyCar(String name) {
 
-            super(memberId, borrowLimit);
+            super();
 
-            this.course = course;
+            this.name = name;
         }
 
 
         @Override
-        public String displayInfo() {
+        public String makeSound() {
 
-            return "Student Member | Course: "
-                    + course
-                    + " | Books Borrowed: "
-                    + booksBorrowed;
+            return name + ": Vroom vroom!";
         }
     }
 
 
-    public static String enrollBatch(
-            String[] memberIds,
-            int borrowLimit
-    ) {
+    static class ToyRobot extends Toy {
 
-        int enrolled = 0;
-        int rejected = 0;
+        String name;
 
 
-        for (int i = 0; i < memberIds.length; i++) {
+        public ToyRobot(String name) {
 
-            try {
+            super();
 
-                LibraryMember member =
-                        new LibraryMember(
-                                memberIds[i],
-                                borrowLimit
-                        );
-
-                enrolled++;
-
-            } catch (IllegalArgumentException e) {
-
-                rejected++;
-            }
+            this.name = name;
         }
 
 
-        return "Enrolled: "
-                + enrolled
-                + " | Rejected: "
-                + rejected;
+        @Override
+        public String makeSound() {
+
+            return name + ": Beep boop!";
+        }
     }
 
 
     public static void main(String[] args) {
 
-        LibraryMember member =
-                new LibraryMember(
-                        "STU1",
-                        3
+        ToyCar c =
+                new ToyCar(
+                        "Speedster"
                 );
 
 
-        StudentMember student =
-                new StudentMember(
-                        "STU10",
-                        3,
-                        "CSE"
+        ToyRobot r =
+                new ToyRobot(
+                        "Bolt"
                 );
-
-
-        student.borrowBook();
-        student.borrowBook();
 
 
         System.out.println(
-                student.getBooksBorrowed()
+                c.makeSound()
         );
 
 
-        String[] memberIds = {
-                "STU1",
-                "LB1",
-                "STU2",
-                " ",
-                "STU3"
-        };
+        System.out.println(
+                r.makeSound()
+        );
 
 
         System.out.println(
-                enrollBatch(
-                        memberIds,
-                        3
-                )
+                c.getToyId()
+        );
+
+
+        System.out.println(
+                r.getToyId()
         );
     }
 }

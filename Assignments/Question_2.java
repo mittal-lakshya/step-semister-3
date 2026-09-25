@@ -1,285 +1,110 @@
 public class Question_2 {
 
-    static class GymMember {
+    static abstract class ArtPiece {
 
-        String memberId;
-        int monthlyFee;
-        int sessionsAttended;
+        private static int counter = 1000;
+
+        private final String pieceId;
 
 
-        public GymMember(
-                String memberId,
-                int monthlyFee
-        ) {
+        public ArtPiece() {
 
-            if (memberId == null
-                    || memberId.trim().isEmpty()
-                    || memberId.length() < 4) {
+            counter++;
 
-                throw new IllegalArgumentException(
-                        "Invalid member ID"
-                );
-            }
-
-            this.memberId = memberId;
-            this.monthlyFee = monthlyFee;
-            this.sessionsAttended = 0;
+            pieceId =
+                    "ART-" + counter;
         }
 
 
-        public void attendSession() {
-
-            sessionsAttended++;
-        }
+        public abstract String describe();
 
 
-        public int getSessionsAttended() {
+        public String getPieceId() {
 
-            return sessionsAttended;
-        }
-
-
-        public String displayInfo() {
-
-            return "Standard Member | Sessions: "
-                    + sessionsAttended;
+            return pieceId;
         }
     }
 
 
-    static class PremiumMember
-            extends GymMember {
+    static class Painting
+            extends ArtPiece {
 
-        String trainerName;
+        String title;
 
 
-        public PremiumMember(
-                String memberId,
-                int monthlyFee,
-                String trainerName
-        ) {
+        public Painting(String title) {
 
-            super(
-                    memberId,
-                    monthlyFee
-            );
+            super();
 
-            this.trainerName = trainerName;
+            this.title = title;
         }
 
 
         @Override
-        public String displayInfo() {
+        public String describe() {
 
-            return "Premium Member | Trainer: "
-                    + trainerName
-                    + " | Sessions: "
-                    + sessionsAttended;
+            return "Painting: "
+                    + title
+                    + ", framed on canvas";
         }
     }
 
 
-    static class EliteMember
-            extends PremiumMember {
+    static class Sculpture
+            extends ArtPiece {
 
-        String lockerNumber;
+        String title;
 
 
-        public EliteMember(
-                String memberId,
-                int monthlyFee,
-                String trainerName,
-                String lockerNumber
-        ) {
+        public Sculpture(String title) {
 
-            super(
-                    memberId,
-                    monthlyFee,
-                    trainerName
-            );
+            super();
 
-            this.lockerNumber = lockerNumber;
+            this.title = title;
         }
 
 
         @Override
-        public String displayInfo() {
+        public String describe() {
 
-            return "Elite Member | Trainer: "
-                    + trainerName
-                    + " | Locker: "
-                    + lockerNumber
-                    + " | Sessions: "
-                    + sessionsAttended;
+            return "Sculpture: "
+                    + title
+                    + ", carved from stone";
         }
-    }
-
-
-    static class GroupClassMember
-            extends GymMember {
-
-        String className;
-
-
-        public GroupClassMember(
-                String memberId,
-                int monthlyFee,
-                String className
-        ) {
-
-            super(
-                    memberId,
-                    monthlyFee
-            );
-
-            this.className = className;
-        }
-
-
-        @Override
-        public String displayInfo() {
-
-            return "Group Class Member | Class: "
-                    + className
-                    + " | Sessions: "
-                    + sessionsAttended;
-        }
-    }
-
-
-    public static String classifyGeneration(
-            GymMember member
-    ) {
-
-        if (member instanceof EliteMember) {
-
-            return "Multilevel descendant (3 generations deep)";
-        }
-
-
-        if (member instanceof GroupClassMember) {
-
-            return "Hierarchical sibling (independent branch)";
-        }
-
-
-        if (member instanceof PremiumMember) {
-
-            return "Premium branch";
-        }
-
-
-        return "Standard Member";
-    }
-
-
-    public static int getTotalSessionsAttended(
-            GymMember[] members
-    ) {
-
-        int total = 0;
-
-
-        for (int i = 0; i < members.length; i++) {
-
-            total += members[i].getSessionsAttended();
-        }
-
-
-        return total;
     }
 
 
     public static void main(String[] args) {
 
-        GymMember member =
-                new GymMember(
-                        "MEM1",
-                        1000
+        Painting p =
+                new Painting(
+                        "Sunset Fields"
                 );
 
 
-        PremiumMember premium =
-                new PremiumMember(
-                        "MEM2",
-                        2000,
-                        "Coach Riya"
-                );
-
-
-        EliteMember elite =
-                new EliteMember(
-                        "MEM3",
-                        3000,
-                        "Coach Arjun",
-                        "L12"
-                );
-
-
-        GroupClassMember group =
-                new GroupClassMember(
-                        "MEM4",
-                        1500,
-                        "Zumba"
+        Sculpture s =
+                new Sculpture(
+                        "The Thinker II"
                 );
 
 
         System.out.println(
-                member.displayInfo()
+                p.describe()
         );
 
 
         System.out.println(
-                premium.displayInfo()
+                s.describe()
         );
 
 
         System.out.println(
-                elite.displayInfo()
+                p.getPieceId()
         );
 
 
         System.out.println(
-                group.displayInfo()
-        );
-
-
-        System.out.println(
-                classifyGeneration(elite)
-        );
-
-
-        System.out.println(
-                classifyGeneration(group)
-        );
-
-
-        premium.attendSession();
-        premium.attendSession();
-        premium.attendSession();
-
-
-        elite.attendSession();
-        elite.attendSession();
-
-
-        group.attendSession();
-        group.attendSession();
-        group.attendSession();
-        group.attendSession();
-
-
-        GymMember[] members = {
-                premium,
-                elite,
-                group
-        };
-
-
-        System.out.println(
-                getTotalSessionsAttended(
-                        members
-                )
+                s.getPieceId()
         );
     }
 }

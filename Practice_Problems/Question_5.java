@@ -1,240 +1,122 @@
 public class Question_5 {
 
-    static class LibraryMember {
+    static abstract class DeliveryNote {
 
-        static int membersEnrolled = 0;
+        public DeliveryNote() {
 
-        final String memberNumber;
-
-        int borrowLimit;
-        int booksBorrowed;
+        }
 
 
-        public LibraryMember(
-                int borrowLimit
+        public abstract String confirmDelivery();
+
+
+        public String confirmDelivery(
+                String signature
         ) {
 
-            membersEnrolled++;
-
-
-            memberNumber =
-                    "LIB-"
-                    + (100 + membersEnrolled);
-
-
-            this.borrowLimit = borrowLimit;
-
-            this.booksBorrowed = 0;
-        }
-
-
-        public void borrowBook() {
-
-            if (booksBorrowed < borrowLimit) {
-
-                booksBorrowed++;
-            }
-        }
-
-
-        public void borrowBook(
-                String genre
-        ) {
-
-            System.out.println(
-                    "Genre: " + genre
-            );
-
-
-            borrowBook();
-        }
-
-
-        public static boolean isValidRenewalCode(
-                String code
-        ) {
-
-            if (code == null
-                    || code.length() != 4) {
-
-                return false;
-            }
-
-
-            if (code.charAt(0) != 'R') {
-
-                return false;
-            }
-
-
-            if (!Character.isDigit(
-                    code.charAt(1)
-            )) {
-
-                return false;
-            }
-
-
-            if (!Character.isDigit(
-                    code.charAt(2)
-            )) {
-
-                return false;
-            }
-
-
-            if (!Character.isUpperCase(
-                    code.charAt(3)
-            )) {
-
-                return false;
-            }
-
-
-            return true;
-        }
-
-
-        public static int getMembersEnrolled() {
-
-            return membersEnrolled;
+            return confirmDelivery()
+                    + ", signed by "
+                    + signature;
         }
     }
 
 
-    static class FacultyMember
-            extends LibraryMember {
+    static class ParcelNote
+            extends DeliveryNote {
 
-        String department;
+        String trackingId;
 
 
-        public FacultyMember(
-                int borrowLimit,
-                String department
+        public ParcelNote(
+                String trackingId
         ) {
 
-            super(borrowLimit);
+            this.trackingId = trackingId;
+        }
 
-            this.department = department;
+
+        @Override
+        public String confirmDelivery() {
+
+            return "Parcel "
+                    + trackingId
+                    + " delivered";
         }
     }
 
 
-    public static String processNightlyAudit(
-            LibraryMember[] members
+    static class LetterNote
+            extends DeliveryNote {
+
+        String trackingId;
+
+
+        public LetterNote(
+                String trackingId
+        ) {
+
+            this.trackingId = trackingId;
+        }
+
+
+        @Override
+        public String confirmDelivery() {
+
+            return "Letter "
+                    + trackingId
+                    + " delivered";
+        }
+    }
+
+
+    public static void logAll(
+            DeliveryNote[] notes
     ) {
 
-        int processed = 0;
-        int nullSkipped = 0;
-        int faculty = 0;
-        int regular = 0;
+        for (int i = 0; i < notes.length; i++) {
 
-
-        for (int i = 0; i < members.length; i++) {
-
-            if (members[i] == null) {
-
-                nullSkipped++;
-
-                continue;
-            }
-
-
-            processed++;
-
-
-            if (members[i]
-                    instanceof FacultyMember) {
-
-                faculty++;
-
-            } else {
-
-                regular++;
-            }
+            System.out.println(
+                    notes[i].confirmDelivery()
+            );
         }
-
-
-        return processed
-                + " processed | "
-                + nullSkipped
-                + " null skipped | "
-                + faculty
-                + " faculty | "
-                + regular
-                + " regular";
     }
 
 
     public static void main(String[] args) {
 
-        LibraryMember m1 =
-                new LibraryMember(3);
+        ParcelNote p =
+                new ParcelNote(
+                        "TRK-1"
+                );
+
+
+        LetterNote l =
+                new LetterNote(
+                        "TRK-2"
+                );
 
 
         System.out.println(
-                m1.memberNumber
+                p.confirmDelivery()
         );
 
 
         System.out.println(
-                LibraryMember.getMembersEnrolled()
-        );
-
-
-        System.out.println(
-                LibraryMember.isValidRenewalCode(
-                        "R12A"
+                p.confirmDelivery(
+                        "J. Smith"
                 )
         );
 
 
-        System.out.println(
-                LibraryMember.isValidRenewalCode(
-                        "R1A"
-                )
-        );
+        DeliveryNote ref = p;
 
 
-        System.out.println(
-                LibraryMember.isValidRenewalCode(
-                        "X12A"
-                )
-        );
-
-
-        m1.borrowBook();
-
-
-        m1.borrowBook(
-                "Fiction"
-        );
-
-
-        System.out.println(
-                m1.booksBorrowed
-        );
-
-
-        LibraryMember[] members = {
-
-                new FacultyMember(
-                        5,
-                        "Physics"
-                ),
-
-                null,
-
-                new LibraryMember(
-                        3
-                )
+        DeliveryNote[] notes = {
+                ref,
+                l
         };
 
 
-        System.out.println(
-                processNightlyAudit(
-                        members
-                )
-        );
+        logAll(notes);
     }
 }

@@ -1,149 +1,69 @@
 public class Question_3 {
 
-    static class GymMember {
+    static abstract class GardenTool {
 
-        String memberId;
-        int monthlyFee;
-        int sessionsAttended;
+        public GardenTool() {
 
-        private int[] lateFeeHistory;
-        private int lateFeeCount;
-
-
-        public GymMember(
-                String memberId,
-                int monthlyFee
-        ) {
-
-            if (memberId == null
-                    || memberId.trim().isEmpty()
-                    || memberId.length() < 4) {
-
-                throw new IllegalArgumentException(
-                        "Invalid member ID"
-                );
-            }
-
-            this.memberId = memberId;
-            this.monthlyFee = monthlyFee;
-            this.sessionsAttended = 0;
-
-            lateFeeHistory = new int[10];
-            lateFeeCount = 0;
         }
 
 
-        protected void chargeLateFee(
-                int amount
-        ) {
-
-            if (lateFeeCount < 10) {
-
-                lateFeeHistory[lateFeeCount] =
-                        amount;
-
-                lateFeeCount++;
-            }
-        }
-
-
-        public int[] getLateFeeHistory() {
-
-            int[] copy =
-                    new int[lateFeeCount];
-
-
-            for (int i = 0; i < lateFeeCount; i++) {
-
-                copy[i] =
-                        lateFeeHistory[i];
-            }
-
-
-            return copy;
-        }
-
-
-        public int getTotalLateFees() {
-
-            int total = 0;
-
-
-            for (int i = 0; i < lateFeeCount; i++) {
-
-                total += lateFeeHistory[i];
-            }
-
-
-            return total;
-        }
+        public abstract String use();
     }
 
 
-    static class PremiumMember
-            extends GymMember {
+    static class CuttingTool
+            extends GardenTool {
 
-        String trainerName;
+        public CuttingTool() {
 
-
-        public PremiumMember(
-                String memberId,
-                int monthlyFee,
-                String trainerName
-        ) {
-
-            super(
-                    memberId,
-                    monthlyFee
-            );
-
-            this.trainerName = trainerName;
+            super();
         }
 
 
         @Override
-        protected void chargeLateFee(
-                int amount
-        ) {
+        public String use() {
 
-            super.chargeLateFee(
-                    amount / 2
-            );
+            return super.use()
+                    + ", blade sharpened first";
+        }
+    }
+
+
+    static class Pruner
+            extends CuttingTool {
+
+        public Pruner() {
+
+            super();
+        }
+
+
+        @Override
+        public String use() {
+
+            return super.use()
+                    + ", then trimming branches precisely";
         }
     }
 
 
     public static void main(String[] args) {
 
-        PremiumMember p =
-                new PremiumMember(
-                        "MEM5",
-                        2000,
-                        "Coach Riya"
-                );
+        CuttingTool c =
+                new CuttingTool();
 
 
-        p.chargeLateFee(200);
+        Pruner p =
+                new Pruner();
 
 
         System.out.println(
-                p.getTotalLateFees()
+                c.use()
         );
 
 
-        int[] history =
-                p.getLateFeeHistory();
-
-
-        history[0] = 999;
-
-
-        int[] newHistory =
-                p.getLateFeeHistory();
-
-
         System.out.println(
-                "[" + newHistory[0] + "]"
+                p.use()
         );
     }
 }

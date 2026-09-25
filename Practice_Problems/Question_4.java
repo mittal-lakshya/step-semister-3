@@ -1,150 +1,99 @@
 public class Question_4 {
 
-    static class LibraryMember {
+    static abstract class KitchenTool {
 
-        String memberId;
-        int borrowLimit;
-        int booksBorrowed;
+        private int speedLevel;
 
 
-        public LibraryMember(
-                String memberId,
-                int borrowLimit
+        public KitchenTool() {
+
+            speedLevel = 1;
+        }
+
+
+        public abstract String prepare();
+
+
+        public int getSpeedLevel() {
+
+            return speedLevel;
+        }
+
+
+        public void setSpeedLevel(
+                int speedLevel
         ) {
 
-            if (memberId == null
-                    || memberId.trim().isEmpty()
-                    || memberId.length() < 4) {
+            if (speedLevel >= 1
+                    && speedLevel <= 5) {
 
-                throw new IllegalArgumentException(
-                        "Invalid member ID"
-                );
+                this.speedLevel = speedLevel;
             }
-
-            this.memberId = memberId;
-            this.borrowLimit = borrowLimit;
-            this.booksBorrowed = 0;
-        }
-
-
-        public void borrowBook() {
-
-            if (booksBorrowed < borrowLimit) {
-
-                booksBorrowed++;
-            }
-        }
-
-
-        public int getBooksBorrowed() {
-
-            return booksBorrowed;
-        }
-
-
-        public String displayInfo() {
-
-            return "General | Books: "
-                    + booksBorrowed;
         }
     }
 
 
-    static class StudentMember
-            extends LibraryMember {
+    interface Washable {
 
-        String course;
+        String clean();
+    }
 
 
-        public StudentMember(
-                String memberId,
-                int borrowLimit,
-                String course
-        ) {
+    static class Blender
+            extends KitchenTool
+            implements Washable {
 
-            super(
-                    memberId,
-                    borrowLimit
-            );
+        public Blender() {
 
-            this.course = course;
+            super();
         }
 
 
         @Override
-        public String displayInfo() {
+        public String prepare() {
 
-            return "Student | Course: "
-                    + course
-                    + " | Books: "
-                    + booksBorrowed;
-        }
-    }
-
-
-    public static String batchPrint(
-            LibraryMember[] members
-    ) {
-
-        StringBuilder result =
-                new StringBuilder();
-
-
-        for (int i = 0; i < members.length; i++) {
-
-            result.append(
-                    members[i].displayInfo()
-            );
-
-
-            if (members[i]
-                    instanceof StudentMember) {
-
-                StudentMember student =
-                        (StudentMember) members[i];
-
-
-                result.append(
-                        " [Course via downcast: "
-                        + student.course
-                        + "]"
-                );
-            }
-
-
-            result.append(" | ");
+            return "Blending at speed "
+                    + getSpeedLevel();
         }
 
 
-        return result.toString();
+        @Override
+        public String clean() {
+
+            return "Blender rinsed and dried";
+        }
     }
 
 
     public static void main(String[] args) {
 
-        LibraryMember member =
-                new LibraryMember(
-                        "LB5",
-                        3
-                );
+        Blender b =
+                new Blender();
 
 
-        StudentMember student =
-                new StudentMember(
-                        "STU6",
-                        3,
-                        "ECE"
-                );
-
-
-        LibraryMember[] members = {
-                member,
-                student
-        };
+        b.setSpeedLevel(3);
 
 
         System.out.println(
-                batchPrint(members)
+                b.getSpeedLevel()
+        );
+
+
+        b.setSpeedLevel(9);
+
+
+        System.out.println(
+                b.getSpeedLevel()
+        );
+
+
+        System.out.println(
+                b.prepare()
+        );
+
+
+        System.out.println(
+                b.clean()
         );
     }
 }

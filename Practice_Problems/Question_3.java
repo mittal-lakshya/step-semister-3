@@ -1,143 +1,68 @@
 public class Question_3 {
 
-    static class LibraryMember {
+    static abstract class Instrument {
 
-        String memberId;
-        int borrowLimit;
-        int booksBorrowed;
+        public Instrument() {
 
-        private int[] fineHistory;
-        private int fineCount;
-
-
-        public LibraryMember(
-                String memberId,
-                int borrowLimit
-        ) {
-
-            if (memberId == null
-                    || memberId.trim().isEmpty()
-                    || memberId.length() < 4) {
-
-                throw new IllegalArgumentException(
-                        "Invalid member ID"
-                );
-            }
-
-            this.memberId = memberId;
-            this.borrowLimit = borrowLimit;
-            this.booksBorrowed = 0;
-
-            fineHistory = new int[10];
-            fineCount = 0;
         }
 
 
-        protected void chargeFine(int amount) {
-
-            if (fineCount < 10) {
-
-                fineHistory[fineCount] = amount;
-
-                fineCount++;
-            }
-        }
-
-
-        public int[] getFineHistory() {
-
-            int[] copy =
-                    new int[fineCount];
-
-
-            for (int i = 0; i < fineCount; i++) {
-
-                copy[i] = fineHistory[i];
-            }
-
-
-            return copy;
-        }
-
-
-        public int getTotalFine() {
-
-            int total = 0;
-
-
-            for (int i = 0; i < fineCount; i++) {
-
-                total += fineHistory[i];
-            }
-
-
-            return total;
-        }
+        public abstract String play();
     }
 
 
-    static class StudentMember
-            extends LibraryMember {
+    static class StringInstrument
+            extends Instrument {
 
-        String course;
+        public StringInstrument() {
 
-
-        public StudentMember(
-                String memberId,
-                int borrowLimit,
-                String course
-        ) {
-
-            super(
-                    memberId,
-                    borrowLimit
-            );
-
-            this.course = course;
+            super();
         }
 
 
         @Override
-        protected void chargeFine(int amount) {
+        public String play() {
 
-            super.chargeFine(
-                    amount / 2
-            );
+            return "Strumming the strings";
+        }
+    }
+
+
+    static class Violin
+            extends StringInstrument {
+
+        public Violin() {
+
+            super();
+        }
+
+
+        @Override
+        public String play() {
+
+            return super.play()
+                    + ", with a bow drawn across four strings";
         }
     }
 
 
     public static void main(String[] args) {
 
-        StudentMember s =
-                new StudentMember(
-                        "STU5",
-                        3,
-                        "CSE"
-                );
+        StringInstrument s =
+                new StringInstrument();
 
 
-        s.chargeFine(100);
+        Violin v =
+                new Violin();
 
 
         System.out.println(
-                s.getTotalFine()
+                s.play()
         );
 
 
-        int[] history =
-                s.getFineHistory();
-
-
-        history[0] = 999;
-
-
-        int[] newHistory =
-                s.getFineHistory();
-
-
         System.out.println(
-                "[" + newHistory[0] + "]"
+                v.play()
         );
     }
 }

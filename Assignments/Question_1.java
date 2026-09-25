@@ -1,159 +1,96 @@
 public class Question_1 {
 
-    static class GymMember {
+    interface Ringable {
 
-        String memberId;
-        int monthlyFee;
-        int sessionsAttended;
-
-
-        public GymMember(
-                String memberId,
-                int monthlyFee
-        ) {
-
-            if (memberId == null
-                    || memberId.trim().isEmpty()
-                    || memberId.length() < 4) {
-
-                throw new IllegalArgumentException(
-                        "Invalid member ID"
-                );
-            }
-
-            this.memberId = memberId;
-            this.monthlyFee = monthlyFee;
-            this.sessionsAttended = 0;
-        }
-
-
-        public void attendSession() {
-
-            sessionsAttended++;
-        }
-
-
-        public int getSessionsAttended() {
-
-            return sessionsAttended;
-        }
-
-
-        public String displayInfo() {
-
-            return "Standard Member | Sessions: "
-                    + sessionsAttended;
-        }
+        String ring();
     }
 
 
-    static class PremiumMember
-            extends GymMember {
+    static class AlarmClock
+            implements Ringable {
 
-        String trainerName;
+        String time;
 
 
-        public PremiumMember(
-                String memberId,
-                int monthlyFee,
-                String trainerName
-        ) {
+        public AlarmClock(String time) {
 
-            super(
-                    memberId,
-                    monthlyFee
-            );
-
-            this.trainerName = trainerName;
+            this.time = time;
         }
 
 
         @Override
-        public String displayInfo() {
+        public String ring() {
 
-            return "Premium Member | Trainer: "
-                    + trainerName
-                    + " | Sessions: "
-                    + sessionsAttended;
+            return "Alarm ringing for "
+                    + time;
         }
     }
 
 
-    public static String signUpBatch(
-            String[] memberIds,
-            int monthlyFee
-    ) {
+    static class Doorbell
+            implements Ringable {
 
-        int signedUp = 0;
-        int rejected = 0;
+        String location;
 
 
-        for (int i = 0; i < memberIds.length; i++) {
+        public Doorbell(String location) {
 
-            try {
-
-                GymMember member =
-                        new GymMember(
-                                memberIds[i],
-                                monthlyFee
-                        );
-
-                signedUp++;
-
-            } catch (IllegalArgumentException e) {
-
-                rejected++;
-            }
+            this.location = location;
         }
 
 
-        return "Signed Up: "
-                + signedUp
-                + " | Rejected: "
-                + rejected;
+        @Override
+        public String ring() {
+
+            return "Doorbell ringing at "
+                    + location;
+        }
+    }
+
+
+    public static void ringAll(
+            Ringable[] devices
+    ) {
+
+        for (int i = 0; i < devices.length; i++) {
+
+            System.out.println(
+                    devices[i].ring()
+            );
+        }
     }
 
 
     public static void main(String[] args) {
 
-        GymMember member =
-                new GymMember(
-                        "MEM1",
-                        1000
+        AlarmClock a =
+                new AlarmClock(
+                        "7:00 AM"
                 );
 
 
-        PremiumMember premium =
-                new PremiumMember(
-                        "MEM01",
-                        2000,
-                        "Coach Riya"
+        Doorbell d =
+                new Doorbell(
+                        "Front Door"
                 );
-
-
-        premium.attendSession();
-        premium.attendSession();
 
 
         System.out.println(
-                premium.getSessionsAttended()
+                a.ring()
         );
 
 
-        String[] memberIds = {
-                "MEM1",
-                "GM1",
-                "MEM2",
-                " ",
-                "MEM3"
+        System.out.println(
+                d.ring()
+        );
+
+
+        Ringable[] devices = {
+                a,
+                d
         };
 
 
-        System.out.println(
-                signUpBatch(
-                        memberIds,
-                        1000
-                )
-        );
+        ringAll(devices);
     }
 }

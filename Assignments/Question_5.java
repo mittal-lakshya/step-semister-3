@@ -1,249 +1,152 @@
 public class Question_5 {
 
-    static class GymMember {
+    static abstract class Drone {
 
-        static int membersEnrolled = 0;
+        public Drone() {
 
-        final String membershipNumber;
-
-        int monthlyFee;
-        int feesPaid;
+        }
 
 
-        public GymMember(
-                int monthlyFee
+        public abstract String fly();
+    }
+
+
+    interface Trackable {
+
+        String getLocation();
+    }
+
+
+    static class DeliveryDrone
+            extends Drone
+            implements Trackable {
+
+        String id;
+
+
+        public DeliveryDrone(
+                String id
         ) {
 
-            membersEnrolled++;
-
-
-            membershipNumber =
-                    "GYM-"
-                    + (2000 + membersEnrolled);
-
-
-            this.monthlyFee = monthlyFee;
-
-            this.feesPaid = 0;
+            this.id = id;
         }
 
 
-        public void payFee(
-                int amount
-        ) {
+        @Override
+        public String fly() {
 
-            feesPaid += amount;
+            return "Delivery drone "
+                    + id
+                    + " flying";
         }
 
 
-        public void payFee(
-                int amount,
-                String mode
-        ) {
+        @Override
+        public String getLocation() {
 
-            System.out.println(
-                    "Payment Mode: " + mode
-            );
-
-
-            payFee(amount);
-        }
-
-
-        public int getFeesPaid() {
-
-            return feesPaid;
-        }
-
-
-        public static boolean isValidReferralCode(
-                String code
-        ) {
-
-            if (code == null
-                    || code.length() != 4) {
-
-                return false;
-            }
-
-
-            if (code.charAt(0) != 'G') {
-
-                return false;
-            }
-
-
-            if (!Character.isDigit(
-                    code.charAt(1)
-            )) {
-
-                return false;
-            }
-
-
-            if (!Character.isDigit(
-                    code.charAt(2)
-            )) {
-
-                return false;
-            }
-
-
-            if (!Character.isUpperCase(
-                    code.charAt(3)
-            )) {
-
-                return false;
-            }
-
-
-            return true;
-        }
-
-
-        public static int getMembersEnrolled() {
-
-            return membersEnrolled;
+            return id
+                    + " at Sector 4";
         }
     }
 
 
-    static class GroupClassMember
-            extends GymMember {
+    static class ScoutDrone
+            extends Drone {
 
-        String className;
+        String id;
 
 
-        public GroupClassMember(
-                int monthlyFee,
-                String className
+        public ScoutDrone(
+                String id
         ) {
 
-            super(monthlyFee);
+            this.id = id;
+        }
 
-            this.className = className;
+
+        @Override
+        public String fly() {
+
+            return "Scout drone "
+                    + id
+                    + " flying";
         }
     }
 
 
-    public static String processWeeklyCheckIn(
-            GymMember[] members
+    static class GroundRobot
+            implements Trackable {
+
+        String id;
+
+
+        public GroundRobot(
+                String id
+        ) {
+
+            this.id = id;
+        }
+
+
+        @Override
+        public String getLocation() {
+
+            return id
+                    + " at Sector 4";
+        }
+    }
+
+
+    public static String getLocationIfTrackable(
+            Object o
     ) {
 
-        int processed = 0;
-        int nullSkipped = 0;
-        int group = 0;
-        int individual = 0;
+        if (o instanceof Trackable) {
+
+            Trackable t =
+                    (Trackable) o;
 
 
-        for (int i = 0; i < members.length; i++) {
-
-            if (members[i] == null) {
-
-                nullSkipped++;
-
-                continue;
-            }
-
-
-            processed++;
-
-
-            if (members[i]
-                    instanceof GroupClassMember) {
-
-                group++;
-
-            } else {
-
-                individual++;
-            }
+            return t.getLocation();
         }
 
 
-        return processed
-                + " processed | "
-                + nullSkipped
-                + " null skipped | "
-                + group
-                + " group | "
-                + individual
-                + " individual";
+        return "Tracking not available";
     }
 
 
     public static void main(String[] args) {
 
-        GymMember m1 =
-                new GymMember(
-                        1000
+        DeliveryDrone d =
+                new DeliveryDrone(
+                        "DR-1"
+                );
+
+
+        ScoutDrone s =
+                new ScoutDrone(
+                        "SC-1"
+                );
+
+
+        GroundRobot g =
+                new GroundRobot(
+                        "GR-1"
                 );
 
 
         System.out.println(
-                m1.membershipNumber
+                getLocationIfTrackable(d)
         );
 
 
         System.out.println(
-                GymMember.getMembersEnrolled()
+                getLocationIfTrackable(s)
         );
 
 
         System.out.println(
-                GymMember.isValidReferralCode(
-                        "G45B"
-                )
-        );
-
-
-        System.out.println(
-                GymMember.isValidReferralCode(
-                        "G4B"
-                )
-        );
-
-
-        System.out.println(
-                GymMember.isValidReferralCode(
-                        "X45B"
-                )
-        );
-
-
-        m1.payFee(500);
-
-
-        m1.payFee(
-                500,
-                "UPI"
-        );
-
-
-        System.out.println(
-                m1.getFeesPaid()
-        );
-
-
-        GymMember[] members = {
-
-                new GroupClassMember(
-                        1500,
-                        "Zumba"
-                ),
-
-                null,
-
-                new GymMember(
-                        1000
-                )
-        };
-
-
-        System.out.println(
-                processWeeklyCheckIn(
-                        members
-                )
+                getLocationIfTrackable(g)
         );
     }
 }
